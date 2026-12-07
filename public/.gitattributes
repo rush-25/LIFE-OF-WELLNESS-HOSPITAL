@@ -1,2 +1,7 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
-favicon.png -filter -diff -merge -text
+# Serve web assets directly from Git (without LFS pointers) so Vercel/static hosts deploy real binaries.
+*.webp -filter -diff -merge -text
+*.png -filter -diff -merge -text
+*.jpg -filter -diff -merge -text
+*.jpeg -filter -diff -merge -text
+*.ico -filter -diff -merge -text
+*.mp4 -filter -diff -merge -text
