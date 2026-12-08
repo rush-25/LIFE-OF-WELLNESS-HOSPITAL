@@ -71,7 +71,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFFF0] text-[#17324D]">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#FFFFF0] text-[#17324D]">
       {/* Skip to content link for keyboard accessibility */}
       <a
         href="#main-content"
@@ -92,7 +92,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
             type="button"
             onClick={() => handleLinkClick('/')}
             aria-label="Life of Wellness Hospital Home"
-            className="text-left cursor-pointer"
+            className="min-w-0 shrink text-left cursor-pointer"
           >
             <BrandLogo variant="light" />
           </button>
@@ -214,11 +214,11 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
           </nav>
 
           {/* Right: Contact / Enquiry CTA + Mobile Quick Icons & Menu Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <a
               href={HOSPITAL_INFO.phoneHref}
               aria-label={`Call 24/7 Emergency Hotline ${HOSPITAL_INFO.phoneDisplay}`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EC1C25] text-white shadow-xs transition hover:bg-[#c8161e] sm:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EC1C25] text-white shadow-xs transition hover:bg-[#c8161e] sm:hidden"
             >
               <Phone className="h-4 w-4" />
             </a>
@@ -227,7 +227,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               type="button"
               onClick={() => handleLinkClick('/services')}
               aria-label="Explore clinical services"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1B80F3] text-white shadow-xs transition hover:bg-[#1468C9] sm:hidden cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1B80F3] text-white shadow-xs transition hover:bg-[#1468C9] sm:hidden cursor-pointer"
             >
               <Heart className="h-4 w-4" />
             </button>
@@ -474,7 +474,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
       )}
 
       {/* Main Content with Smooth Route Transition */}
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full max-w-full flex-1 overflow-x-clip">
         <div key={currentRoute} className="animate-page-enter">
           {children}
         </div>

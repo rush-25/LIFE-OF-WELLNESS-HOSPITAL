@@ -22,14 +22,21 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     background-color: #FFFFF0;
     color: #17324D;
     font-family: var(--font-sans);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
-  body {
+  body, #root {
     background-color: #FFFFF0;
     color: #17324D;
+    width: 100%;
+    max-width: 100%;
     overflow-x: clip;
   }
 
