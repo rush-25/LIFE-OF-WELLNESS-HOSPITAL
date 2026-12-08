@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, HeartHandshake, Quote } from 'lucide-react';
-import { PageHero, SectionHeading, VerificationNotice } from '../components/UI';
+import { CaretLeft, CaretRight, HandHeart, Quotes } from '@phosphor-icons/react';
+import { PageHero, SectionHeading } from '../components/UI';
 import { PATIENT_STORIES } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
 
@@ -26,10 +26,10 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:rounded-3xl sm:p-10 lg:p-12">
             <div className="flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F7FA] px-3.5 py-1.5 text-xs font-semibold text-[#1B80F3] sm:px-4">
-                <HeartHandshake className="h-4 w-4 shrink-0" />
+                <HandHeart weight="duotone" className="h-4 w-4 shrink-0" />
                 <span>{story.department}</span>
               </span>
-              <Quote className="h-7 w-7 shrink-0 text-[#FFCA02] sm:h-9 sm:w-9" />
+              <Quotes weight="fill" className="h-7 w-7 shrink-0 text-[#FFCA02] sm:h-9 sm:w-9" />
             </div>
 
             <blockquote className="mt-5 font-[Manrope] text-xl font-bold leading-relaxed text-[#17324D] sm:mt-6 sm:text-3xl">
@@ -50,7 +50,7 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
                   }
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#17324D] hover:border-[#1B80F3] hover:text-[#1B80F3] cursor-pointer"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <CaretLeft weight="bold" className="h-5 w-5" />
                 </button>
                 <span className="text-xs font-semibold text-[#64748B]">
                   {activeIndex + 1} / {PATIENT_STORIES.length}
@@ -61,7 +61,7 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
                   onClick={() => setActiveIndex((activeIndex + 1) % PATIENT_STORIES.length)}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#17324D] hover:border-[#1B80F3] hover:text-[#1B80F3] cursor-pointer"
                 >
-                  <ChevronRight className="h-5 w-5" />
+                  <CaretRight weight="bold" className="h-5 w-5" />
                 </button>
               </div>
             </div>
@@ -94,10 +94,6 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
                 </button>
               ))}
             </div>
-          </div>
-
-          <div className="mt-10">
-            <VerificationNotice message="Approved patient testimonials and permitted names will be published by Life of Wellness Hospital administration following documented patient consent." />
           </div>
         </div>
       </section>

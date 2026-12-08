@@ -1,14 +1,17 @@
+import { useRef, useState } from 'react';
 import {
-  AlertTriangle,
   ArrowRight,
-  CheckCircle2,
+  CheckCircle,
   Clock,
   FileText,
   MapPin,
-  Phone,
+  PhoneCall,
+  SpeakerHigh,
+  SpeakerSlash,
   Stethoscope,
-} from 'lucide-react';
-import { FaqAccordion, PageHero, SectionHeading, VerificationNotice } from '../components/UI';
+  Warning,
+} from '@phosphor-icons/react';
+import { FaqAccordion, PageHero, SectionHeading } from '../components/UI';
 import { HOSPITAL_INFO, SERVICES } from '../data/hospitalData';
 import { RoutePath, ServiceSlug } from '../types/hospital';
 
@@ -21,6 +24,19 @@ export default function ServiceDetailPage({
 }) {
   const service = SERVICES.find((s) => s.slug === slug) || SERVICES[0];
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isVideoMuted;
+    video.muted = nextMuted;
+    setIsVideoMuted(nextMuted);
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
+  };
 
   return (
     <div>
@@ -44,7 +60,7 @@ export default function ServiceDetailPage({
         <section className="border-b border-[#EC1C25]/25 bg-[#EC1C25]/5 py-6">
           <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-4 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-10 xl:px-14">
             <div className="flex items-start gap-3.5">
-              <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-[#EC1C25]" />
+              <Warning weight="duotone" className="mt-0.5 h-6 w-6 shrink-0 text-[#EC1C25]" />
               <div>
                 <h2 className="font-[Manrope] text-base font-bold text-[#EC1C25]">
                   24/7 Emergency Care Hotline &amp; Urgent Guidance
@@ -61,7 +77,7 @@ export default function ServiceDetailPage({
               href={HOSPITAL_INFO.phoneHref}
               className="btn-emergency w-full shrink-0 sm:w-auto"
             >
-              <Phone className="h-4 w-4" />
+              <PhoneCall weight="fill" className="h-4 w-4" />
               <span>Main Desk: {HOSPITAL_INFO.phoneDisplay}</span>
             </a>
           </div>
@@ -87,16 +103,40 @@ export default function ServiceDetailPage({
               {/* Dedicated Bypass Heart Surgery Video on Cardiology page */}
               {service.slug === 'cardiology' && (
                 <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#17324D] shadow-sm">
-                  <video
-                    src="/videos/bypass-surgery.mp4"
-                    poster="/images/hospital/cardiac-cath-lab.webp"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="aspect-video w-full bg-black object-cover"
-                  >
-                    Your browser does not support embedded video playback.
-                  </video>
+                  <div className="relative aspect-video w-full bg-black">
+                    <video
+                      ref={videoRef}
+                      src="/videos/bypass-surgery.mp4"
+                      poster="/images/hospital/cardiac-cath-lab.webp"
+                      autoPlay
+                      muted={isVideoMuted}
+                      loop
+                      playsInline
+                      preload="auto"
+                      aria-label="Bypass Heart Surgery Programme video"
+                      className="h-full w-full object-cover"
+                    >
+                      Your browser does not support embedded video playback.
+                    </video>
+                    <button
+                      type="button"
+                      onClick={toggleSound}
+                      aria-label={isVideoMuted ? 'Turn sound on' : 'Turn sound off'}
+                      className="absolute bottom-3.5 right-3.5 inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-[#0F2337]/75 px-3.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-[#1B80F3] active:scale-95 cursor-pointer"
+                    >
+                      {isVideoMuted ? (
+                        <>
+                          <SpeakerSlash weight="fill" className="h-4 w-4" />
+                          <span>Sound Off</span>
+                        </>
+                      ) : (
+                        <>
+                          <SpeakerHigh weight="fill" className="h-4 w-4" />
+                          <span>Sound On</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                   <div className="p-4 sm:p-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
                       Featured Video · Cardiac Care Mission
@@ -123,7 +163,8 @@ export default function ServiceDetailPage({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <h4 className="font-[Manrope] text-lg font-bold text-[#17324D]">{feat.title}</h4>
-                        <CheckCircle2
+                        <CheckCircle
+                          weight="duotone"
                           className={`mt-0.5 h-5 w-5 shrink-0 ${
                             service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
                           }`}
@@ -162,8 +203,8 @@ export default function ServiceDetailPage({
               <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F4F7FA] text-[#1B80F3]">
-                      <Stethoscope className="h-6 w-6" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
+                      <Stethoscope weight="duotone" className="h-6 w-6" />
                     </div>
                     <div>
                       <h3 className="font-[Manrope] text-lg font-bold text-[#17324D]">Clinical &amp; Nursing Team</h3>
@@ -180,13 +221,6 @@ export default function ServiceDetailPage({
                   </button>
                 </div>
               </div>
-
-              {/* Clinical Notice */}
-              <VerificationNotice
-                title={service.isEmergency ? 'Clinical Safety & Verification Notice' : 'Clinical Review Notice'}
-                message={service.clinicalNotice}
-                tone={service.isEmergency ? 'emergency' : 'info'}
-              />
 
               {/* FAQs */}
               <div>
@@ -212,6 +246,7 @@ export default function ServiceDetailPage({
                   <div className="mt-5 space-y-4 text-sm">
                     <div className="flex items-start gap-3">
                       <Clock
+                        weight="duotone"
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
                           service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
                         }`}
@@ -223,7 +258,7 @@ export default function ServiceDetailPage({
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                      <MapPin weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                       <div>
                         <p className="font-semibold text-[#17324D]">Location</p>
                         <p className="mt-0.5 text-[#64748B]">{service.accessInfo.location}</p>
@@ -231,7 +266,7 @@ export default function ServiceDetailPage({
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                      <FileText weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                       <div>
                         <p className="font-semibold text-[#17324D]">Access &amp; Referral</p>
                         <p className="mt-0.5 text-[#64748B]">{service.accessInfo.referralNote}</p>
@@ -239,7 +274,7 @@ export default function ServiceDetailPage({
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                      <PhoneCall weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                       <div>
                         <p className="font-semibold text-[#17324D]">Telephone</p>
                         <p className="mt-0.5 text-[#64748B]">{service.accessInfo.contactPhone}</p>
@@ -252,7 +287,7 @@ export default function ServiceDetailPage({
                       href={HOSPITAL_INFO.phoneHref}
                       className={`w-full ${service.isEmergency ? 'btn-emergency' : 'btn-primary'}`}
                     >
-                      <Phone className="h-4 w-4" />
+                      <PhoneCall weight="fill" className="h-4 w-4" />
                       <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
                     </a>
                     <button

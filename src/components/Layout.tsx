@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
-  Building2,
   CalendarCheck,
-  ChevronDown,
+  CaretDown,
   Clock,
+  EnvelopeSimple,
   Heart,
-  Mail,
+  Hospital,
+  List,
   MapPin,
-  Menu,
-  Phone,
+  PhoneCall,
   Stethoscope,
   X,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import BrandLogo from './BrandLogo';
 import { HOSPITAL_INFO, SERVICES } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
@@ -140,7 +140,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                 }`}
               >
                 <span>Services</span>
-                <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+                <CaretDown weight="bold" className="h-3.5 w-3.5 opacity-70" />
               </button>
 
               {openDropdown === 'services' && (
@@ -220,7 +220,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               aria-label={`Call 24/7 Emergency Hotline ${HOSPITAL_INFO.phoneDisplay}`}
               className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EC1C25] text-white shadow-xs transition hover:bg-[#c8161e] sm:hidden"
             >
-              <Phone className="h-4 w-4" />
+              <PhoneCall weight="fill" className="h-4 w-4" />
             </a>
 
             <button
@@ -229,7 +229,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               aria-label="Explore clinical services"
               className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1B80F3] text-white shadow-xs transition hover:bg-[#1468C9] sm:hidden cursor-pointer"
             >
-              <Heart className="h-4 w-4" />
+              <Heart weight="fill" className="h-4 w-4" />
             </button>
 
             <button
@@ -238,7 +238,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               className="btn-primary hidden min-h-[42px] px-5 py-2 sm:inline-flex"
             >
               <span>Contact Us</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight weight="bold" className="h-3.5 w-3.5" />
             </button>
 
             <button
@@ -248,7 +248,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               onClick={() => setMobileOpen(!mobileOpen)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#17324D] transition hover:bg-[#F4F7FA] lg:hidden cursor-pointer"
             >
-              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileOpen ? <X weight="bold" className="h-6 w-6" /> : <List weight="bold" className="h-6 w-6" />}
             </button>
           </div>
         </div>
@@ -358,7 +358,8 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                           : 'bg-white/[0.06] text-slate-300 group-hover:bg-white/15'
                       }`}
                     >
-                      <ChevronDown
+                      <CaretDown
+                        weight="bold"
                         className={`h-4 w-4 transition-transform duration-200 ${
                           mobileSubmenu === 'services' ? 'rotate-180' : ''
                         }`}
@@ -444,7 +445,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                   href={HOSPITAL_INFO.phoneHref}
                   className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#EC1C25] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_6px_16px_-4px_rgba(236,28,37,0.55)] transition hover:bg-[#c8161e] active:scale-[0.98]"
                 >
-                  <Phone className="h-3.5 w-3.5 shrink-0" />
+                  <PhoneCall weight="fill" className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{HOSPITAL_INFO.phoneDisplay}</span>
                 </a>
 
@@ -453,18 +454,18 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                   onClick={() => handleLinkClick('/contact')}
                   className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#1B80F3] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_6px_16px_-4px_rgba(27,128,243,0.55)] transition hover:bg-[#1468C9] active:scale-[0.98] cursor-pointer"
                 >
-                  <CalendarCheck className="h-3.5 w-3.5 shrink-0" />
+                  <CalendarCheck weight="fill" className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">Contact Us</span>
                 </button>
               </div>
 
               <div className="mt-3.5 flex flex-col gap-1.5 border-t border-white/10 pt-3 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFCA02]" />
+                  <MapPin weight="fill" className="h-3.5 w-3.5 shrink-0 text-[#FFCA02]" />
                   <span>No. 385, Colombo Road, Seeduwa</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#1B80F3]" />
+                  <Clock weight="duotone" className="h-3.5 w-3.5 shrink-0 text-[#1B80F3]" />
                   <span>Visiting: 9:00–11:00 AM · 4:00–6:00 PM</span>
                 </div>
               </div>
@@ -553,7 +554,7 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               </h3>
               <div className="mt-4 space-y-3 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                  <MapPin weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                   <p className="leading-relaxed">
                     No. 385, Colombo Road,
                     <br />
@@ -566,14 +567,14 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                   href={HOSPITAL_INFO.phoneHref}
                   className="flex min-h-[36px] items-center gap-3 text-white transition hover:text-[#93C5FD]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#1B80F3]" />
+                  <PhoneCall weight="duotone" className="h-4 w-4 shrink-0 text-[#1B80F3]" />
                   <span>{HOSPITAL_INFO.phoneDisplay}</span>
                 </a>
                 <a
                   href={HOSPITAL_INFO.emailHref}
                   className="flex min-h-[36px] items-center gap-3 break-all transition hover:text-white"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#1B80F3]" />
+                  <EnvelopeSimple weight="duotone" className="h-4 w-4 shrink-0 text-[#1B80F3]" />
                   <span>{HOSPITAL_INFO.email}</span>
                 </a>
                 <div className="pt-2">
@@ -635,8 +636,8 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               isActive('/facilities') ? 'bg-[#F4F7FA] text-[#1B80F3]' : 'text-[#17324D]'
             }`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#17324D] text-white shadow-xs transition-transform">
-              <Building2 className="h-4 w-4" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#17324D] text-white shadow-xs transition-transform">
+              <Hospital weight="fill" className="h-4 w-4" />
             </span>
             <span>Facilities</span>
           </button>
@@ -648,8 +649,8 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               isActive('/services') ? 'bg-[#F4F7FA] text-[#1B80F3]' : 'text-[#17324D]'
             }`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1B80F3] text-white shadow-xs transition-transform">
-              <Stethoscope className="h-4 w-4" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1B80F3] text-white shadow-xs transition-transform">
+              <Stethoscope weight="duotone" className="h-4 w-4" />
             </span>
             <span>Services</span>
           </button>
@@ -661,8 +662,8 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               isActive('/contact') ? 'bg-[#F4F7FA] text-[#1B80F3]' : 'text-[#17324D]'
             }`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFCA02] text-[#17324D] shadow-xs transition-transform">
-              <CalendarCheck className="h-4 w-4" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFCA02] text-[#17324D] shadow-xs transition-transform">
+              <CalendarCheck weight="fill" className="h-4 w-4" />
             </span>
             <span>Enquire</span>
           </button>
@@ -671,8 +672,8 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
             href={HOSPITAL_INFO.phoneHref}
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold text-[#17324D] transition-all duration-150 active:scale-95"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EC1C25] text-white shadow-xs transition-transform">
-              <Phone className="h-4 w-4" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EC1C25] text-white shadow-xs transition-transform">
+              <PhoneCall weight="fill" className="h-4 w-4" />
             </span>
             <span>Emergency</span>
           </a>

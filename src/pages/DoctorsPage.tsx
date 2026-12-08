@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Phone, Search, ShieldCheck, UserRound } from 'lucide-react';
-import { PageHero, VerificationNotice } from '../components/UI';
+import { ArrowLeft, ArrowRight, CheckCircle, Clock, MagnifyingGlass, PhoneCall, ShieldCheck, UserCircle } from '@phosphor-icons/react';
+import { PageHero } from '../components/UI';
 import { DOCTORS, HOSPITAL_INFO } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
 
@@ -65,7 +65,7 @@ export default function DoctorsPage({
               <div className="lg:col-span-4">
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-sm">
                   <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-3xl bg-[#F4F7FA] text-[#1B80F3] border border-slate-200">
-                    <UserRound className="h-14 w-14" />
+                    <UserCircle weight="duotone" className="h-14 w-14" />
                   </div>
                   <h2 className="mt-5 font-[Manrope] text-xl font-bold text-[#17324D]">{doctor.name}</h2>
                   <p className="mt-1 text-sm font-medium text-[#1B80F3]">{doctor.specialty}</p>
@@ -73,11 +73,11 @@ export default function DoctorsPage({
 
                   <div className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-left text-xs text-[#64748B]">
                     <div className="flex items-start gap-2.5">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                      <ShieldCheck weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                       <span>{doctor.registrationNote}</span>
                     </div>
                     <div className="flex items-start gap-2.5">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                      <Clock weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                       <span>{doctor.consultationHours}</span>
                     </div>
                   </div>
@@ -87,7 +87,7 @@ export default function DoctorsPage({
                       href={HOSPITAL_INFO.phoneHref}
                       className="btn-primary w-full"
                     >
-                      <Phone className="h-4 w-4" />
+                      <PhoneCall weight="fill" className="h-4 w-4" />
                       <span>Enquire: {HOSPITAL_INFO.phoneDisplay}</span>
                     </a>
                     <button
@@ -120,18 +120,13 @@ export default function DoctorsPage({
                     <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {doctor.focusAreas.map((area) => (
                         <li key={area} className="flex items-center gap-2 text-sm text-[#17324D]">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B80F3]" />
+                          <CheckCircle weight="duotone" className="h-4 w-4 shrink-0 text-[#1B80F3]" />
                           <span>{area}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
-
-                <VerificationNotice
-                  title="Verified Staff Governance"
-                  message="Life of Wellness Hospital does not publish unverified doctor biographies, registration numbers, or consultation schedules. Official physician photographs and credentials will populate this profile once confirmed by hospital management."
-                />
               </div>
             </div>
           </div>
@@ -159,7 +154,7 @@ export default function DoctorsPage({
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-12 md:gap-4">
               <div className="relative md:col-span-7">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <MagnifyingGlass weight="bold" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="search"
                   value={query}
@@ -211,7 +206,7 @@ export default function DoctorsPage({
                 >
                   <div className="flex items-center gap-4">
                     <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#F4F7FA] text-[#1B80F3] border border-slate-200">
-                      <UserRound className="h-8 w-8" />
+                      <UserCircle weight="duotone" className="h-9 w-9" />
                     </div>
                     <div>
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1B80F3]">
@@ -239,10 +234,6 @@ export default function DoctorsPage({
               ))}
             </div>
           )}
-
-          <div className="mt-12">
-            <VerificationNotice message="To protect clinical accuracy, Life of Wellness Hospital does not publish unconfirmed doctor names, medical degrees, SLMC numbers, or consultation hours. Official staff records will replace these templates upon management verification." />
-          </div>
         </div>
       </section>
     </div>

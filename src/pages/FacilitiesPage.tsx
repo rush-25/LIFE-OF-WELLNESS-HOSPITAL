@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Expand } from 'lucide-react';
-import { LightboxModal, PageHero, VerificationNotice } from '../components/UI';
+import { ArrowsOutSimple } from '@phosphor-icons/react';
+import { LightboxModal, PageHero } from '../components/UI';
 import { FACILITIES } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
 
@@ -63,7 +63,7 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#17324D]/75 text-white opacity-90 transition sm:right-4 sm:top-4 sm:opacity-0 sm:group-hover:opacity-100">
-                    <Expand className="h-4 w-4" />
+                    <ArrowsOutSimple weight="bold" className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="p-5">
@@ -75,13 +75,6 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
                 </div>
               </button>
             ))}
-          </div>
-
-          <div className="mt-12">
-            <VerificationNotice
-              title="Photography Governance"
-              message="Images shown above are representative healthcare visuals illustrating the Life of Wellness design direction. Prior to public launch, all gallery images should be replaced with genuine, hospital-approved photographs of the Seeduwa campus and clinical rooms."
-            />
           </div>
         </div>
       </section>

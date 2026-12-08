@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Search } from 'lucide-react';
-import { PageHero, VerificationNotice } from '../components/UI';
+import { ArrowLeft, ArrowRight, CheckCircle, Clock, MagnifyingGlass } from '@phosphor-icons/react';
+import { PageHero } from '../components/UI';
 import { HEALTH_ARTICLES } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
 
@@ -77,7 +77,7 @@ export default function NewsPage({
                   </span>
                   <span>{article.date}</span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
+                    <Clock weight="duotone" className="h-3.5 w-3.5" />
                     {article.readTime}
                   </span>
                 </div>
@@ -93,18 +93,11 @@ export default function NewsPage({
                   <ul className="mt-4 space-y-3">
                     {article.keyTakeaways.map((point) => (
                       <li key={point} className="flex items-start gap-3 text-sm text-[#17324D]">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+                        <CheckCircle weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="mt-8">
-                  <VerificationNotice
-                    title="Medical Disclaimer & Review"
-                    message={`${article.clinicalReviewNote} Health insights are intended for general community education and do not replace personalised medical diagnosis or treatment from a qualified clinician.`}
-                  />
                 </div>
               </div>
             </article>
@@ -172,7 +165,7 @@ export default function NewsPage({
             </div>
 
             <div className="relative w-full lg:w-72">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <MagnifyingGlass weight="bold" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={query}

@@ -29,7 +29,7 @@ export const HOSPITAL_INFO = {
   visitingHoursStatus: 'Morning: 9:00 AM – 11:00 AM | Evening: 4:00 PM – 6:00 PM',
   opdHoursStatus: 'Open 24 Hours, 7 Days a Week',
   googleMapsQuery:
-    'https://www.google.com/maps/search/?api=1&query=No.+385,+Colombo+Road,+Mukalangamuwa,+Seeduwa,+Sri+Lanka',
+    'https://www.google.com/maps/search/?api=1&query=Wellness+Hospital,+Seeduwa,+Sri+Lanka',
   officialWebsite: 'https://lifeofwellnesshospital.com/',
 };
 

@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, CheckCircle2, Heart, Phone, Shield } from 'lucide-react';
+import { ArrowRight, CheckCircle, Heart, Hospital, PhoneCall, ShieldCheck } from '@phosphor-icons/react';
 import { PageHero, Reveal, SectionHeading } from '../components/UI';
 import { CORE_VALUES, FACILITIES, GOVERNING_BOARD, HOSPITAL_INFO, HOSPITAL_PHASES } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
@@ -118,7 +118,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             <Reveal>
               <div className="h-full rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:rounded-3xl sm:p-10">
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#1B80F3] text-white">
-                  <Heart className="h-6 w-6" />
+                  <Heart weight="duotone" className="h-6 w-6" />
                 </div>
                 <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#93C5FD]">Our Mission</p>
                 <h3 className="mt-2 font-[Manrope] text-2xl font-bold text-white sm:text-3xl">
@@ -135,7 +135,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             <Reveal delayMs={100}>
               <div className="h-full rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:rounded-3xl sm:p-10">
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFCA02] text-[#17324D]">
-                  <Shield className="h-6 w-6" />
+                  <ShieldCheck weight="duotone" className="h-6 w-6" />
                 </div>
                 <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#93C5FD]">Our Vision</p>
                 <h3 className="mt-2 font-[Manrope] text-2xl font-bold text-white sm:text-3xl">
@@ -192,7 +192,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
                   'Focus on both physical treatment and emotional peace through Counselling & Support.',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-[#17324D] sm:text-base">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1B80F3]" />
+                    <CheckCircle weight="duotone" className="mt-0.5 h-5 w-5 shrink-0 text-[#1B80F3]" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -280,7 +280,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
               onClick={() => onNavigate('/facilities')}
               className="btn-primary w-full sm:w-auto sm:self-start md:self-auto"
             >
-              <Building2 className="h-4 w-4" />
+              <Hospital weight="duotone" className="h-4 w-4" />
               <span>Explore All Facilities</span>
             </button>
           </div>
@@ -322,7 +322,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
               href={HOSPITAL_INFO.phoneHref}
               className="btn-glass w-full sm:w-auto"
             >
-              <Phone className="h-4 w-4" />
+              <PhoneCall weight="fill" className="h-4 w-4" />
               <span>{HOSPITAL_INFO.phoneDisplay}</span>
             </a>
           </div>

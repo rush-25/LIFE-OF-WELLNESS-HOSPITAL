@@ -1,17 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Info,
-  Loader2,
-  Send,
-  ShieldAlert,
+  ArrowSquareOut,
+  CaretDown,
+  CaretLeft,
+  CaretRight,
+  CheckCircle,
+  NavigationArrow,
+  PaperPlaneTilt,
+  SpinnerGap,
+  Warning,
+  WarningCircle,
   X,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import { FacilityPhoto, FaqItem, RoutePath } from '../types/hospital';
 
 export function Reveal({
@@ -108,25 +108,22 @@ export function SectionHeading({
 export function PageHero({
   eyebrow,
   title,
-  subtitle,
-  breadcrumbs,
-  onNavigate,
   image,
   imageAlt,
   isEmergency = false,
 }: {
   eyebrow: string;
   title: string;
-  subtitle: string;
-  breadcrumbs: { label: string; route?: RoutePath }[];
-  onNavigate: (route: RoutePath) => void;
+  subtitle?: string;
+  breadcrumbs?: { label: string; route?: RoutePath }[];
+  onNavigate?: (route: RoutePath) => void;
   image?: string;
   imageAlt?: string;
   isEmergency?: boolean;
 }) {
   return (
     <section
-      className={`relative overflow-hidden border-b ${
+      className={`relative flex min-h-[calc(100svh-64px)] items-center justify-center overflow-hidden border-b sm:min-h-[calc(100svh-76px)] ${
         isEmergency
           ? 'bg-[#17324D] border-[#EC1C25]/40 text-white'
           : 'bg-[#17324D] border-white/10 text-white'
@@ -137,87 +134,34 @@ export function PageHero({
           <img
             src={image}
             alt={imageAlt || title}
-            className="absolute inset-0 h-full w-full object-cover opacity-30"
+            className="absolute inset-0 h-full w-full object-cover opacity-35"
           />
           <div
             className={`absolute inset-0 ${
               isEmergency
-                ? 'bg-gradient-to-r from-[#0F2337] via-[#17324D]/92 to-[#17324D]/75'
-                : 'bg-gradient-to-r from-[#0F2337] via-[#17324D]/90 to-[#17324D]/65'
+                ? 'bg-gradient-to-b from-[#0F2337]/85 via-[#17324D]/82 to-[#0F2337]/90'
+                : 'bg-gradient-to-b from-[#0F2337]/80 via-[#17324D]/75 to-[#0F2337]/88'
             }`}
           />
         </>
       )}
-      <div className="relative mx-auto max-w-[1600px] px-4 py-10 sm:px-6 sm:py-16 lg:px-10 lg:py-20 xl:px-14">
-        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-300 sm:mb-5">
-          {breadcrumbs.map((crumb, idx) => (
-            <React.Fragment key={`${crumb.label}-${idx}`}>
-              {idx > 0 && <span className="text-slate-500">/</span>}
-              {crumb.route ? (
-                <button
-                  type="button"
-                  onClick={() => onNavigate(crumb.route!)}
-                  className="py-0.5 transition hover:text-white cursor-pointer"
-                >
-                  {crumb.label}
-                </button>
-              ) : (
-                <span className="text-white">{crumb.label}</span>
-              )}
-            </React.Fragment>
-          ))}
-        </nav>
-
-        <div className="max-w-3xl">
+      <div className="relative mx-auto w-full max-w-[1600px] px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-10 lg:py-24 xl:px-14">
+        <div className="mx-auto max-w-4xl">
+          <div className="animate-hero-1 mx-auto mb-4 h-1 w-12 bg-[#FFCA02]" />
           <p
-            className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] ${
+            className={`animate-hero-1 inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] sm:text-sm ${
               isEmergency ? 'text-red-300' : 'text-sky-300'
             }`}
           >
-            {isEmergency && <AlertTriangle className="h-3.5 w-3.5 shrink-0" />}
+            {isEmergency && <Warning weight="fill" className="h-4 w-4 shrink-0" />}
             <span>{eyebrow}</span>
           </p>
-          <h1 className="mt-2.5 font-[Plus_Jakarta_Sans] text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+          <h1 className="animate-hero-2 mt-4 font-[Plus_Jakarta_Sans] text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
             {title}
           </h1>
-          <p className="mt-3.5 text-sm leading-relaxed text-slate-200 sm:mt-4 sm:text-lg">
-            {subtitle}
-          </p>
         </div>
       </div>
     </section>
-  );
-}
-
-export function VerificationNotice({
-  title = 'Information Verification Notice',
-  message,
-  tone = 'info',
-}: {
-  title?: string;
-  message: string;
-  tone?: 'info' | 'emergency';
-}) {
-  const isEmergency = tone === 'emergency';
-  return (
-    <div
-      role={isEmergency ? 'alert' : 'note'}
-      className={`flex items-start gap-3.5 rounded-xl border p-4 sm:p-5 ${
-        isEmergency
-          ? 'border-[#EC1C25]/35 bg-[#EC1C25]/5 text-[#17324D]'
-          : 'border-[#1B80F3]/25 bg-[#F4F7FA] text-[#17324D]'
-      }`}
-    >
-      {isEmergency ? (
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#EC1C25]" />
-      ) : (
-        <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#1B80F3]" />
-      )}
-      <div className="text-sm leading-relaxed">
-        <p className={`font-semibold ${isEmergency ? 'text-[#EC1C25]' : 'text-[#17324D]'}`}>{title}</p>
-        <p className="mt-1 text-[#64748B]">{message}</p>
-      </div>
-    </div>
   );
 }
 
@@ -239,7 +183,8 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               <span className="font-[Plus_Jakarta_Sans] text-sm font-semibold text-[#17324D] sm:text-base">
                 {item.question}
               </span>
-              <ChevronDown
+              <CaretDown
+                weight="bold"
                 className={`h-5 w-5 shrink-0 text-[#1B80F3] transition-transform duration-300 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
@@ -318,7 +263,7 @@ export function EnquiryForm({
     return (
       <div className="rounded-2xl border border-[#1B80F3]/25 bg-white p-8 shadow-sm">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1B80F3]/10 text-[#1B80F3]">
-          <CheckCircle2 className="h-6 w-6" />
+          <CheckCircle weight="duotone" className="h-7 w-7" />
         </div>
         <h3 className="mt-4 font-[Manrope] text-2xl font-bold text-[#17324D]">
           Enquiry Recorded (Interactive Prototype)
@@ -366,7 +311,7 @@ export function EnquiryForm({
       className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-8"
     >
       <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#1B80F3]/20 bg-[#F4F7FA] p-3.5 text-xs leading-relaxed text-[#64748B] sm:mb-6 sm:p-4">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
+        <WarningCircle weight="duotone" className="mt-0.5 h-4 w-4 shrink-0 text-[#1B80F3]" />
         <p>
           <strong className="text-[#17324D]">General enquiries only:</strong> Please do not submit sensitive medical
           records, clinical diagnoses, or urgent emergency requests through this form.
@@ -503,12 +448,12 @@ export function EnquiryForm({
         >
           {submitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <SpinnerGap weight="bold" className="h-4 w-4 animate-spin" />
               <span>Validating Enquiry...</span>
             </>
           ) : (
             <>
-              <Send className="h-4 w-4" />
+              <PaperPlaneTilt weight="fill" className="h-4 w-4" />
               <span>Submit Enquiry</span>
             </>
           )}
@@ -561,7 +506,7 @@ export function LightboxModal({
           aria-label="Close gallery lightbox"
           className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-black/80 sm:right-4 sm:top-4 cursor-pointer"
         >
-          <X className="h-5 w-5" />
+          <X weight="bold" className="h-5 w-5" />
         </button>
 
         <div className="relative aspect-[4/3] w-full bg-black sm:aspect-[16/10]">
@@ -574,7 +519,7 @@ export function LightboxModal({
                 aria-label="Previous photograph"
                 className="absolute left-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-[#1B80F3] sm:left-3 cursor-pointer"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <CaretLeft weight="bold" className="h-5 w-5" />
               </button>
               <button
                 type="button"
@@ -582,7 +527,7 @@ export function LightboxModal({
                 aria-label="Next photograph"
                 className="absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-[#1B80F3] sm:right-3 cursor-pointer"
               >
-                <ChevronRight className="h-5 w-5" />
+                <CaretRight weight="bold" className="h-5 w-5" />
               </button>
             </>
           )}
@@ -600,5 +545,97 @@ export function LightboxModal({
         </div>
       </div>
     </div>
+  );
+}
+
+export function HospitalMapSection({ className = '' }: { className?: string }) {
+  const [mapType, setMapType] = useState<'m' | 'k'>('m');
+  const mapPlaceQuery = encodeURIComponent('Wellness Hospital, Seeduwa, Sri Lanka');
+  const embedSrc = `https://maps.google.com/maps?q=${mapPlaceQuery}&t=${mapType}&z=16&iwloc=A&output=embed`;
+  const openMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapPlaceQuery}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapPlaceQuery}`;
+
+  return (
+    <section className={`border-t border-slate-200/80 bg-[#FFFFF0] py-12 sm:py-16 lg:py-20 ${className}`}>
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
+        {/* Top Location Bar */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1B80F3]">
+              <span className="h-[1.5px] w-6 bg-[#FFCA02]" />
+              <span>Hospital Location</span>
+            </div>
+            <h2 className="mt-2 font-[Plus_Jakarta_Sans] text-xl font-bold tracking-tight text-[#17324D] sm:text-2xl lg:text-[1.75rem]">
+              Seeduwa, Sri Lanka — No. 385, Colombo Road, Mukalangamuwa
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Map / Satellite Pill Toggle */}
+            <div
+              role="group"
+              aria-label="Map view mode"
+              className="inline-flex w-fit items-center rounded-full border border-slate-200 bg-white p-1 shadow-xs"
+            >
+              <button
+                type="button"
+                onClick={() => setMapType('m')}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  mapType === 'm'
+                    ? 'bg-[#17324D] text-white shadow-xs'
+                    : 'text-[#64748B] hover:text-[#17324D]'
+                }`}
+              >
+                LK · Map View
+              </button>
+              <button
+                type="button"
+                onClick={() => setMapType('k')}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  mapType === 'k'
+                    ? 'bg-[#17324D] text-white shadow-xs'
+                    : 'text-[#64748B] hover:text-[#17324D]'
+                }`}
+              >
+                Satellite
+              </button>
+            </div>
+
+            <a
+              href={openMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#1B80F3] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1468C9]"
+            >
+              <ArrowSquareOut weight="bold" className="h-3.5 w-3.5" />
+              <span>Open in Maps</span>
+            </a>
+
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Get directions to Life of Wellness Hospital"
+              title="Get Directions"
+              className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#1B80F3] shadow-xs transition hover:border-[#1B80F3] hover:bg-[#1B80F3] hover:text-white"
+            >
+              <NavigationArrow weight="fill" className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Full-Width Interactive Map Container */}
+        <div className="relative mt-6 h-[380px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F4F7FA] shadow-[0_14px_36px_-14px_rgba(23,50,77,0.16)] sm:h-[440px] lg:h-[480px]">
+          <iframe
+            title="Life of Wellness Hospital — No. 385, Colombo Road, Mukalangamuwa, Seeduwa"
+            src={embedSrc}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full border-0"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </section>
   );
 }

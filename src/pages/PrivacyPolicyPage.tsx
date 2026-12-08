@@ -1,4 +1,4 @@
-import { PageHero, VerificationNotice } from '../components/UI';
+import { PageHero } from '../components/UI';
 import { HOSPITAL_INFO } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
 
@@ -68,8 +68,6 @@ export default function PrivacyPolicyPage({ onNavigate }: { onNavigate: (route: 
                 .
               </p>
             </div>
-
-            <VerificationNotice message="This Privacy Policy template should be reviewed and approved by Life of Wellness Hospital legal and data-protection advisors in alignment with Sri Lanka's Personal Data Protection Act (PDPA) prior to production launch." />
           </div>
         </div>
       </section>

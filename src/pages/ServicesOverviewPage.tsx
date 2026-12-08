@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
-import { PageHero, SectionHeading, VerificationNotice } from '../components/UI';
+import { ArrowRight, PhoneCall } from '@phosphor-icons/react';
+import { PageHero, SectionHeading } from '../components/UI';
 import { HOSPITAL_INFO, SERVICES } from '../data/hospitalData';
 import { RoutePath } from '../types/hospital';
 
@@ -47,17 +47,17 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
             })}
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <div className="mt-8 flex flex-wrap justify-center gap-6 sm:mt-10 lg:gap-8">
             {filtered.map((service) => (
               <article
                 key={service.slug}
-                className="card-interactive group flex flex-col overflow-hidden"
+                className="card-interactive group flex w-full flex-col overflow-hidden sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.35rem)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F7FA]">
                   <img
                     src={service.heroImage}
                     alt={service.heroAlt}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                   {service.isEmergency && (
                     <span className="absolute right-4 top-4 rounded-full bg-[#EC1C25] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -65,19 +65,15 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
                     </span>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1B80F3]">
-                    {service.category}
-                  </span>
-                  <h2 className="mt-2 font-[Manrope] text-xl font-bold text-[#17324D]">{service.title}</h2>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#64748B]">
-                    {service.shortDescription}
-                  </p>
-                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                <div className="flex flex-1 flex-col items-center p-6 text-center">
+                  <h2 className="font-[Plus_Jakarta_Sans] text-xl font-bold text-[#17324D] transition group-hover:text-[#1B80F3]">
+                    {service.title}
+                  </h2>
+                  <div className="mt-5 flex w-full items-center justify-center border-t border-slate-100 pt-4">
                     <button
                       type="button"
                       onClick={() => onNavigate(service.route)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B80F3] hover:text-[#1468C9] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B80F3] transition group-hover:gap-2.5 hover:text-[#1468C9] cursor-pointer"
                     >
                       <span>Explore Service</span>
                       <ArrowRight className="h-4 w-4" />
@@ -86,10 +82,6 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
                 </div>
               </article>
             ))}
-          </div>
-
-          <div className="mt-14">
-            <VerificationNotice message="Specific clinical operating hours, procedure availability, and eligibility rules are subject to confirmation by Life of Wellness Hospital management. Please call 0112 260 369 before travelling for specialist services." />
           </div>
         </div>
       </section>
@@ -106,7 +98,7 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
               href={HOSPITAL_INFO.phoneHref}
               className="btn-primary w-full sm:w-auto"
             >
-              <Phone className="h-4 w-4" />
+              <PhoneCall weight="fill" className="h-4 w-4" />
               <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
             </a>
             <button
