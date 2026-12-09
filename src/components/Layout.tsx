@@ -25,10 +25,18 @@ interface LayoutProps {
 
 type MegaMenuKey = 'about' | 'services' | 'doctors' | 'facilities' | 'news';
 
+interface MegaMenuItem {
+  label: string;
+  route: RoutePath;
+  isEmergency?: boolean;
+  sectionId?: string;
+  facilityCategory?: 'All' | 'Campus' | 'Clinical Suites' | 'Patient Care' | 'Support Spaces';
+}
+
 interface MegaMenuConfig {
   title: string;
   image: string;
-  items: { label: string; route: RoutePath; isEmergency?: boolean }[];
+  items: MegaMenuItem[];
 }
 
 const NAV_MEGA_MENUS: Record<MegaMenuKey, MegaMenuConfig> = {
@@ -37,9 +45,9 @@ const NAV_MEGA_MENUS: Record<MegaMenuKey, MegaMenuConfig> = {
     image: '/images/hospital/reception-lounge.webp',
     items: [
       { label: 'About Us', route: '/about' },
-      { label: 'Founding Vision & Leadership', route: '/about' },
-      { label: 'CGC Foundation Governing Board', route: '/about' },
-      { label: 'Hospital Phases of Operation', route: '/about' },
+      { label: 'Founding Vision & Leadership', route: '/about', sectionId: 'about-founding-vision' },
+      { label: 'CGC Foundation Governing Board', route: '/about', sectionId: 'about-governing-board' },
+      { label: 'Hospital Phases of Operation', route: '/about', sectionId: 'about-phases' },
       { label: 'Patient Stories', route: '/patient-stories' },
     ],
   },
@@ -68,11 +76,11 @@ const NAV_MEGA_MENUS: Record<MegaMenuKey, MegaMenuConfig> = {
     title: 'Our Facilities',
     image: '/images/hospital/campus-exterior.webp',
     items: [
-      { label: 'All Hospital Facilities', route: '/facilities' },
-      { label: 'Campus & Main Entrance', route: '/facilities' },
-      { label: 'Clinical Suites & Cath Lab', route: '/facilities' },
-      { label: 'Inpatient & Dialysis Care', route: '/facilities' },
-      { label: 'Reception & Support Spaces', route: '/facilities' },
+      { label: 'All Hospital Facilities', route: '/facilities', facilityCategory: 'All' },
+      { label: 'Campus & Main Entrance', route: '/facilities', facilityCategory: 'Campus', sectionId: 'facilities-gallery' },
+      { label: 'Clinical Suites & Cath Lab', route: '/facilities', facilityCategory: 'Clinical Suites', sectionId: 'facilities-gallery' },
+      { label: 'Inpatient & Dialysis Care', route: '/facilities', facilityCategory: 'Patient Care', sectionId: 'facilities-gallery' },
+      { label: 'Reception & Support Spaces', route: '/facilities', facilityCategory: 'Support Spaces', sectionId: 'facilities-gallery' },
     ],
   },
   news: {
@@ -127,6 +135,22 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
     setOpenDropdown(null);
     setMobileSubmenu(null);
     onNavigate(route);
+  };
+
+  const handleMenuItemClick = (item: MegaMenuItem) => {
+    if (item.facilityCategory) {
+      sessionStorage.setItem('lowh_facility_cat', item.facilityCategory);
+      window.dispatchEvent(new CustomEvent('lowh:select-facility-cat', { detail: item.facilityCategory }));
+    }
+    handleLinkClick(item.route);
+    if (item.sectionId) {
+      window.setTimeout(() => {
+        const target = document.getElementById(item.sectionId!);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 140);
+    }
   };
 
   const isActive = (route: RoutePath) => {
@@ -259,12 +283,13 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
               <div className="col-span-5 flex flex-col justify-center px-7 py-6">
                 <ul className="space-y-1">
                   {NAV_MEGA_MENUS[openDropdown].items.map((item) => {
-                    const activeItem = currentRoute === item.route;
+                    const activeItem =
+                      !item.sectionId && !item.facilityCategory && currentRoute === item.route;
                     return (
                       <li key={`${item.route}-${item.label}`}>
                         <button
                           type="button"
-                          onClick={() => handleLinkClick(item.route)}
+                          onClick={() => handleMenuItemClick(item)}
                           className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[15px] transition-all cursor-pointer ${
                             activeItem
                               ? 'font-semibold text-[#1B80F3]'
@@ -379,12 +404,13 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                       {isExpanded && (
                         <div className="ml-3.5 mt-1 space-y-0.5 border-l border-slate-200 pl-3">
                           {config.items.map((item) => {
-                            const activeItem = currentRoute === item.route;
+                            const activeItem =
+                              !item.sectionId && !item.facilityCategory && currentRoute === item.route;
                             return (
                               <button
                                 key={`${item.route}-${item.label}`}
                                 type="button"
-                                onClick={() => handleLinkClick(item.route)}
+                                onClick={() => handleMenuItemClick(item)}
                                 className={`flex min-h-[40px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition cursor-pointer ${
                                   activeItem
                                     ? 'bg-[#1B80F3]/10 font-semibold text-[#1B80F3]'

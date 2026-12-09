@@ -11,9 +11,152 @@ import {
   Stethoscope,
   Warning,
 } from '@phosphor-icons/react';
-import { FaqAccordion, PageHero, SectionHeading } from '../components/UI';
+import { FaqAccordion, LightboxModal, PageHero, SectionHeading } from '../components/UI';
 import { HOSPITAL_INFO, SERVICES } from '../data/hospitalData';
-import { RoutePath, ServiceSlug } from '../types/hospital';
+import { FacilityPhoto, RoutePath, ServiceSlug } from '../types/hospital';
+
+const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: string; caption: string }[]> = {
+  opd: [
+    {
+      src: '/images/hospital/team-opd-care.webp',
+      alt: 'Outpatient physician and nursing team consulting warmly',
+      title: 'Outpatient Consultations',
+      caption: 'General medical evaluations and attentive follow-up.',
+    },
+    {
+      src: '/images/hospital/opd-nurse-patient.webp',
+      alt: 'Nurse assisting an outpatient with clinical preparation',
+      title: 'OPD Nursing Care',
+      caption: 'Calm, respectful patient preparation and vitals checks.',
+    },
+    {
+      src: '/images/hospital/pharmacy-care.webp',
+      alt: 'Hospital pharmacist assisting a patient at the counter',
+      title: 'On-Site Pharmacy',
+      caption: 'Convenient prescription dispensing and guidance.',
+    },
+  ],
+  'kidney-dialysis': [
+    {
+      src: '/images/hospital/dialysis-unit.webp',
+      alt: 'Modern hemodialysis treatment stations at Life of Wellness Hospital',
+      title: 'Hemodialysis Suite',
+      caption: 'Modern dialysis stations built for hygiene and comfort.',
+    },
+    {
+      src: '/images/hospital/dialysis-treatment.webp',
+      alt: 'Patient receiving monitored kidney dialysis treatment',
+      title: 'Monitored Renal Care',
+      caption: 'Continuous supervision by trained renal nurses.',
+    },
+    {
+      src: '/images/hospital/dialysis-consultation.webp',
+      alt: 'Nephrologist explaining kidney care and dialysis schedule to a patient',
+      title: 'Nephrology Consultation',
+      caption: 'Personalised kidney care review and treatment planning.',
+    },
+  ],
+  cardiology: [
+    {
+      src: '/images/hospital/cardiac-cath-lab.webp',
+      alt: 'Cardiology catheterisation and diagnostic imaging suite',
+      title: 'Cardiac Imaging Suite',
+      caption: 'Focused cardiovascular diagnostics and evaluation.',
+    },
+    {
+      src: '/images/hospital/surgical-theatre.webp',
+      alt: 'Surgical team operating inside equipped hospital theatre',
+      title: 'Surgical Theatre',
+      caption: 'Dedicated theatre readiness for cardiac procedures.',
+    },
+    {
+      src: '/images/hospital/icu-critical-care.webp',
+      alt: 'Doctors and nurses monitoring patients in intensive care unit',
+      title: 'Post-Operative Care',
+      caption: 'Round-the-clock monitoring during cardiac recovery.',
+    },
+  ],
+  dental: [
+    {
+      src: '/images/hospital/dental-care.webp',
+      alt: 'Dentist examining a patient in the dental care suite',
+      title: 'Dental Consultation',
+      caption: 'Gentle preventive and general oral healthcare.',
+    },
+    {
+      src: '/images/hospital/dental-suite.webp',
+      alt: 'Dentist preparing sterilised instruments beside a modern dental chair',
+      title: 'Sterilised Dental Suite',
+      caption: 'Modern dental treatment chair and strict instrument hygiene.',
+    },
+    {
+      src: '/images/hospital/dental-imaging.webp',
+      alt: 'Dentist reviewing digital dental X-ray on monitor with patient',
+      title: 'Digital Dental Imaging',
+      caption: 'Clear oral diagnostics and treatment explanation.',
+    },
+  ],
+  diagnostics: [
+    {
+      src: '/images/hospital/diagnostics-lab.webp',
+      alt: 'Clinical laboratory technologists analysing diagnostic samples',
+      title: 'Clinical Laboratory',
+      caption: 'Accurate haematology, biochemistry, and microscopy.',
+    },
+    {
+      src: '/images/hospital/diagnostics-imaging.webp',
+      alt: 'Radiologist conducting a diagnostic ultrasound examination',
+      title: 'Ultrasound & Imaging',
+      caption: 'Structured diagnostic imaging for timely clinical clarity.',
+    },
+    {
+      src: '/images/hospital/diagnostics-blood-test.webp',
+      alt: 'Clinical nurse preparing a blood test in a clean phlebotomy room',
+      title: 'Phlebotomy & Sample Care',
+      caption: 'Hygienic, attentive blood and specimen collection.',
+    },
+  ],
+  emergency: [
+    {
+      src: '/images/hospital/emergency-entrance.webp',
+      alt: 'Life of Wellness Hospital 24/7 emergency entrance',
+      title: '24/7 Emergency Access',
+      caption: 'Accessible Seeduwa entrance open day and night.',
+    },
+    {
+      src: '/images/hospital/emergency-defibrillator.webp',
+      alt: 'Nurse holding cardiac defibrillator paddles next to monitor',
+      title: 'Resuscitation Readiness',
+      caption: 'Immediate cardiac and urgent response equipment.',
+    },
+    {
+      src: '/images/hospital/icu-critical-care.webp',
+      alt: 'Critical care doctors and nurses monitoring a patient',
+      title: 'Critical Stabilisation',
+      caption: 'Coordinated physician and nursing triage team.',
+    },
+  ],
+  counselling: [
+    {
+      src: '/images/hospital/counselling-lounge.webp',
+      alt: 'Private sunlit hospital counselling and family support suite',
+      title: 'Private Counselling Suite',
+      caption: 'Quiet, confidential room for emotional wellbeing.',
+    },
+    {
+      src: '/images/hospital/counselling-family.webp',
+      alt: 'Counsellor speaking supportively with a patient and family member',
+      title: 'Family & Caregiver Guidance',
+      caption: 'Supportive sessions for patients and loved ones.',
+    },
+    {
+      src: '/images/hospital/counselling-support.webp',
+      alt: 'Compassionate hands offering emotional and caregiver support',
+      title: 'Empathetic Emotional Care',
+      caption: 'Respectful, non-judgemental support through recovery.',
+    },
+  ],
+};
 
 export default function ServiceDetailPage({
   slug,
@@ -25,7 +168,18 @@ export default function ServiceDetailPage({
   const service = SERVICES.find((s) => s.slug === slug) || SERVICES[0];
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const servicePhotos: FacilityPhoto[] = (SERVICE_GALLERIES[service.slug] || []).map((item, idx) => ({
+    id: `${service.slug}-photo-${idx}`,
+    title: item.title,
+    category: service.shortTitle,
+    caption: item.caption,
+    image: item.src,
+    alt: item.alt,
+    verificationNote: 'Life of Wellness Hospital clinical service photography.',
+  }));
 
   const toggleSound = () => {
     const video = videoRef.current;
@@ -144,6 +298,39 @@ export default function ServiceDetailPage({
                     <p className="mt-1 text-sm text-slate-200">
                       Bypass Heart Surgery awareness &amp; Life of Wellness Hospital cardiac care overview.
                     </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Service Photo Showcase */}
+              {servicePhotos.length > 0 && (
+                <div>
+                  <h3 className="font-[Manrope] text-xl font-bold text-[#17324D] sm:text-2xl">
+                    Inside Our {service.shortTitle} Unit
+                  </h3>
+                  <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    {servicePhotos.map((photo, idx) => (
+                      <button
+                        key={photo.id}
+                        type="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#1B80F3]/40 hover:shadow-md cursor-pointer"
+                      >
+                        <div className="aspect-[4/3] overflow-hidden bg-[#F4F7FA]">
+                          <img
+                            src={photo.image}
+                            alt={photo.alt}
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="p-4">
+                          <h4 className="font-[Manrope] text-sm font-bold text-[#17324D] group-hover:text-[#1B80F3]">
+                            {photo.title}
+                          </h4>
+                          <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{photo.caption}</p>
+                        </div>
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
@@ -325,6 +512,13 @@ export default function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      <LightboxModal
+        photos={servicePhotos}
+        currentIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
     </div>
   );
 }

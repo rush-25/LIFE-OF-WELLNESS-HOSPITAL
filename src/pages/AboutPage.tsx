@@ -54,7 +54,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
       </section>
 
       {/* 3. Founding Vision */}
-      <section className="border-y border-slate-200/70 bg-white py-12 sm:py-16 lg:py-24">
+      <section id="about-founding-vision" className="scroll-mt-20 border-y border-slate-200/70 bg-white py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
           <Reveal>
             <SectionHeading
@@ -212,7 +212,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
       </section>
 
       {/* 8. Operating Under CGC Foundation & Governing Board */}
-      <section className="bg-white py-12 sm:py-16 lg:py-24">
+      <section id="about-governing-board" className="scroll-mt-20 bg-white py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
           <SectionHeading
             eyebrow="Operating Under the Trust of CGC Foundation"
@@ -242,7 +242,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
           </div>
 
           {/* Hospital Phases of Operation */}
-          <div className="mt-16 border-t border-slate-200/70 pt-14">
+          <div id="about-phases" className="mt-16 scroll-mt-24 border-t border-slate-200/70 pt-14">
             <SectionHeading
               eyebrow="Strategic Roadmap"
               title="Hospital Phases of Operation"

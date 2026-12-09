@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowsOutSimple } from '@phosphor-icons/react';
 import { LightboxModal, PageHero } from '../components/UI';
 import { FACILITIES } from '../data/hospitalData';
@@ -9,6 +9,26 @@ const FACILITY_CATS = ['All', 'Campus', 'Clinical Suites', 'Patient Care', 'Supp
 export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
   const [category, setCategory] = useState<(typeof FACILITY_CATS)[number]>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const applyCategory = (cat?: string | null) => {
+      if (cat && (FACILITY_CATS as readonly string[]).includes(cat)) {
+        setCategory(cat as (typeof FACILITY_CATS)[number]);
+      }
+    };
+    const pending = sessionStorage.getItem('lowh_facility_cat');
+    if (pending) {
+      applyCategory(pending);
+      sessionStorage.removeItem('lowh_facility_cat');
+    }
+    const onSelectCat = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      applyCategory(detail);
+      sessionStorage.removeItem('lowh_facility_cat');
+    };
+    window.addEventListener('lowh:select-facility-cat', onSelectCat);
+    return () => window.removeEventListener('lowh:select-facility-cat', onSelectCat);
+  }, []);
 
   const visiblePhotos =
     category === 'All' ? FACILITIES : FACILITIES.filter((photo) => photo.category === category);
@@ -25,7 +45,7 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
         imageAlt="Modern hospital building exterior"
       />
 
-      <section className="bg-[#FFFFF0] py-12 sm:py-16 lg:py-24">
+      <section id="facilities-gallery" className="scroll-mt-20 bg-[#FFFFF0] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
           {/* Category Filters */}
           <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0">
