@@ -292,15 +292,6 @@ export default function Layout({ currentRoute, onNavigate, children }: LayoutPro
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-white via-white/75 to-transparent" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F2337]/65 via-[#0F2337]/25 to-transparent" />
 
-                <button
-                  type="button"
-                  onClick={() => setOpenDropdown(null)}
-                  aria-label="Close navigation menu"
-                  className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/75 text-[#17324D] backdrop-blur-sm transition hover:bg-white cursor-pointer"
-                >
-                  <X weight="bold" className="h-4 w-4" />
-                </button>
-
                 <span className="pointer-events-none absolute bottom-4 left-6 font-[Plus_Jakarta_Sans] text-base font-bold text-white drop-shadow-[0_2px_8px_rgba(15,35,55,0.7)]">
                   {NAV_MEGA_MENUS[openDropdown].title}
                 </span>
