@@ -148,44 +148,56 @@ export default function DoctorsPage({
         imageAlt="Compassionate physician consulting with a patient"
       />
 
-      <section className="bg-[#FFFFF0] py-12 sm:py-16 lg:py-24">
+      <section className="bg-[#FFFFF0] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
-          {/* Search & Specialty Filter Bar */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-12 md:gap-4">
-              <div className="relative md:col-span-7">
-                <MagnifyingGlass weight="bold" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          {/* Compact Labeled Search & Specialty Filter */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div className="w-full sm:w-64">
+              <label htmlFor="doctor-search" className="block text-xs font-semibold text-[#17324D]">
+                Search
+              </label>
+              <div className="relative mt-1.5">
+                <MagnifyingGlass
+                  weight="bold"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                />
                 <input
+                  id="doctor-search"
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by department, role, or specialty..."
-                  aria-label="Search doctors and medical team"
-                  className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#F4F7FA]/60 py-2.5 pl-10 pr-4 text-base text-[#17324D] placeholder:text-slate-400 focus:border-[#1B80F3] focus:bg-white focus:outline-none sm:text-sm"
+                  placeholder="Name or specialty"
+                  className="min-h-[42px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-base text-[#17324D] placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:text-sm"
                 />
               </div>
-              <div className="md:col-span-5">
-                <select
-                  value={specialty}
-                  onChange={(e) => setSpecialty(e.target.value)}
-                  aria-label="Filter by specialty"
-                  className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#F4F7FA]/60 px-4 py-2.5 text-base text-[#17324D] focus:border-[#1B80F3] focus:bg-white focus:outline-none sm:text-sm"
-                >
-                  {specialties.map((spec) => (
-                    <option key={spec} value={spec}>
-                      {spec === 'All' ? 'All Clinical Specialties' : spec}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            </div>
+
+            <div className="w-full sm:w-56">
+              <label htmlFor="doctor-specialty" className="block text-xs font-semibold text-[#17324D]">
+                Specialty
+              </label>
+              <select
+                id="doctor-specialty"
+                value={specialty}
+                onChange={(e) => setSpecialty(e.target.value)}
+                className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#17324D] focus:border-[#1B80F3] focus:outline-none sm:text-sm"
+              >
+                {specialties.map((spec) => (
+                  <option key={spec} value={spec}>
+                    {spec}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
           {/* Results Grid */}
           {filteredDoctors.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-12 text-center">
-              <p className="font-[Manrope] text-lg font-bold text-[#17324D]">No matching clinical profiles found</p>
-              <p className="mt-2 text-sm text-[#64748B]">Try clearing your search query or selecting All Specialties.</p>
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-12 text-center">
+              <p className="font-[Plus_Jakarta_Sans] text-lg font-bold text-[#17324D]">
+                No matching clinical profiles found
+              </p>
+              <p className="mt-2 text-sm text-[#64748B]">Try clearing your search query or selecting All.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -198,39 +210,42 @@ export default function DoctorsPage({
               </button>
             </div>
           ) : (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredDoctors.map((doc) => (
-                <article
+                <button
                   key={doc.slug}
-                  className="card-interactive flex flex-col p-6"
+                  type="button"
+                  onClick={() => onNavigate(`/doctors/${doc.slug}`)}
+                  className="card-interactive group flex flex-col overflow-hidden bg-gradient-to-b from-white to-[#F4F7FA]/85 text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#F4F7FA] text-[#1B80F3] border border-slate-200">
-                      <UserCircle weight="duotone" className="h-9 w-9" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1B80F3]">
+                  {/* 3-Segment Logo Color Top Bar */}
+                  <div className="grid h-1.5 w-full grid-cols-3">
+                    <span className="bg-[#EC1C25]" />
+                    <span className="bg-[#FFCA02]" />
+                    <span className="bg-[#605CA8]" />
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="py-2 text-center">
+                      <h2 className="font-[Plus_Jakarta_Sans] text-base font-extrabold uppercase tracking-tight text-[#17324D] transition group-hover:text-[#1B80F3] sm:text-lg">
+                        {doc.name}
+                      </h2>
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#1B80F3]">
                         {doc.specialty}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center rounded-full border border-slate-200/80 bg-[#F4F7FA] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#17324D]">
+                        {doc.department}
                       </span>
-                      <h2 className="mt-0.5 font-[Manrope] text-lg font-bold text-[#17324D]">{doc.name}</h2>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B80F3] transition group-hover:translate-x-0.5">
+                        <span>Profile</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
                     </div>
                   </div>
-
-                  <p className="mt-4 text-sm font-medium text-[#17324D]">{doc.designation}</p>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748B]">{doc.bio}</p>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
-                    <span className="text-xs text-[#64748B]">{doc.department}</span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/doctors/${doc.slug}`)}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-[#1B80F3] hover:text-[#1468C9] cursor-pointer"
-                    >
-                      <span>View Profile</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </article>
+                </button>
               ))}
             </div>
           )}

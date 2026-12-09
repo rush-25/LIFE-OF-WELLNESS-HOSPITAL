@@ -201,8 +201,8 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <img
-                  src="/images/hospital/ward-beds.webp"
-                  alt="Clean inpatient care ward at Life of Wellness Hospital in Seeduwa"
+                  src="/images/hospital/reception-lounge.webp"
+                  alt="Welcoming reception and patient lounge at Life of Wellness Hospital in Seeduwa"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>

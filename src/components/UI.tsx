@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowSquareOut,
   CaretDown,
@@ -54,9 +55,8 @@ export function Reveal({
         transitionDelay: `${delayMs}ms`,
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className={`transition-all duration-700 ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      } ${className}`}
+      className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+        } ${className}`}
     >
       {children}
     </div>
@@ -79,24 +79,21 @@ export function SectionHeading({
   return (
     <div className={align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
       <p
-        className={`text-xs font-semibold uppercase tracking-[0.14em] ${
-          light ? 'text-sky-300' : 'text-[#1B80F3]'
-        }`}
+        className={`text-xs font-semibold uppercase tracking-[0.14em] ${light ? 'text-sky-300' : 'text-[#1B80F3]'
+          }`}
       >
         {eyebrow}
       </p>
       <h2
-        className={`mt-2 font-[Plus_Jakarta_Sans] text-2xl font-extrabold leading-tight tracking-tight sm:mt-2.5 sm:text-4xl lg:text-[2.45rem] lg:leading-[1.15] ${
-          light ? 'text-white' : 'text-[#17324D]'
-        }`}
+        className={`mt-2 font-[Plus_Jakarta_Sans] text-2xl font-extrabold leading-tight tracking-tight sm:mt-2.5 sm:text-4xl lg:text-[2.45rem] lg:leading-[1.15] ${light ? 'text-white' : 'text-[#17324D]'
+          }`}
       >
         {title}
       </h2>
       {subtitle && (
         <p
-          className={`mt-3 text-sm leading-relaxed sm:mt-3.5 sm:text-base lg:text-lg ${
-            light ? 'text-slate-300' : 'text-[#64748B]'
-          }`}
+          className={`mt-3 text-sm leading-relaxed sm:mt-3.5 sm:text-base lg:text-lg ${light ? 'text-slate-300' : 'text-[#64748B]'
+            }`}
         >
           {subtitle}
         </p>
@@ -106,8 +103,8 @@ export function SectionHeading({
 }
 
 export function PageHero({
-  eyebrow,
   title,
+  subtitle,
   image,
   imageAlt,
   isEmergency = false,
@@ -122,46 +119,68 @@ export function PageHero({
   isEmergency?: boolean;
 }) {
   return (
-    <section
-      className={`relative flex min-h-[calc(100svh-64px)] items-center justify-center overflow-hidden border-b sm:min-h-[calc(100svh-76px)] ${
-        isEmergency
-          ? 'bg-[#17324D] border-[#EC1C25]/40 text-white'
-          : 'bg-[#17324D] border-white/10 text-white'
-      }`}
-    >
-      {image && (
-        <>
-          <img
-            src={image}
-            alt={imageAlt || title}
-            className="absolute inset-0 h-full w-full object-cover opacity-35"
-          />
-          <div
-            className={`absolute inset-0 ${
-              isEmergency
-                ? 'bg-gradient-to-b from-[#0F2337]/85 via-[#17324D]/82 to-[#0F2337]/90'
-                : 'bg-gradient-to-b from-[#0F2337]/80 via-[#17324D]/75 to-[#0F2337]/88'
-            }`}
-          />
-        </>
-      )}
-      <div className="relative mx-auto w-full max-w-[1600px] px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-10 lg:py-24 xl:px-14">
-        <div className="mx-auto max-w-4xl">
-          <div className="animate-hero-1 mx-auto mb-4 h-1 w-12 bg-[#FFCA02]" />
-          <p
-            className={`animate-hero-1 inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] sm:text-sm ${
-              isEmergency ? 'text-red-300' : 'text-sky-300'
-            }`}
-          >
-            {isEmergency && <Warning weight="fill" className="h-4 w-4 shrink-0" />}
-            <span>{eyebrow}</span>
-          </p>
-          <h1 className="animate-hero-2 mt-4 font-[Plus_Jakarta_Sans] text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+    <>
+      {/* Mobile & Tablet Hero: Bright Top Image + Overlapping White Card with Yellow Top Bar */}
+      <section className="bg-[#FFFFF0] pb-6 lg:hidden">
+        {image ? (
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#17324D] sm:aspect-[16/9]">
+            <img src={image} alt={imageAlt || title} className="h-full w-full object-cover object-center" />
+          </div>
+        ) : (
+          <div className="h-14 w-full bg-[#17324D]" />
+        )}
+
+        <div
+          className={`relative z-10 mx-4 -mt-8 rounded-2xl border border-slate-200/80 border-t-4 ${isEmergency ? 'border-t-[#EC1C25]' : 'border-t-[#FFCA02]'
+            } bg-white px-5 py-7 text-center shadow-[0_18px_42px_-14px_rgba(23,50,77,0.16)] sm:mx-6 sm:-mt-10 sm:px-8 sm:py-9`}
+        >
+          <h1 className="animate-hero-1 font-[Plus_Jakarta_Sans] text-[1.65rem] font-extrabold leading-[1.16] tracking-tight text-[#17324D] sm:text-3xl">
             {title}
           </h1>
+          {subtitle && (
+            <p className="animate-hero-2 mt-3 text-sm leading-relaxed text-[#64748B] sm:text-base">{subtitle}</p>
+          )}
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Desktop Full-Screen Editorial Hero */}
+      <section
+        className={`relative hidden min-h-[calc(100svh-76px)] items-center justify-center overflow-hidden border-b lg:flex ${isEmergency ? 'bg-[#17324D] border-[#EC1C25]/40 text-white' : 'bg-[#17324D] border-white/10 text-white'
+          }`}
+      >
+        {image && (
+          <>
+            <img
+              src={image}
+              alt={imageAlt || title}
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div
+              className={`absolute inset-0 ${isEmergency
+                  ? 'bg-gradient-to-b from-[#0F2337]/48 via-[#17324D]/35 to-[#0F2337]/58'
+                  : 'bg-gradient-to-b from-[#0F2337]/38 via-[#0F2337]/25 to-[#0F2337]/50'
+                }`}
+            />
+          </>
+        )}
+
+        <div className="relative mx-auto w-full max-w-[1600px] px-10 py-16 text-center xl:px-14">
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <h1 className="animate-hero-1 font-[Plus_Jakarta_Sans] text-5xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-[0_3px_14px_rgba(15,35,55,0.7)] xl:text-6xl">
+              {title}
+            </h1>
+
+            {subtitle && (
+              <p className="animate-hero-2 mt-4 max-w-2xl text-lg leading-relaxed text-white/95 drop-shadow-[0_2px_10px_rgba(15,35,55,0.75)]">
+                {subtitle}
+              </p>
+            )}
+
+            <div className="animate-hero-3 mt-5 h-[3px] w-14 rounded-full bg-[#FFCA02] shadow-sm" />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -185,15 +204,13 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               </span>
               <CaretDown
                 weight="bold"
-                className={`h-5 w-5 shrink-0 text-[#1B80F3] transition-transform duration-300 ${
-                  isOpen ? 'rotate-180' : ''
-                }`}
+                className={`h-5 w-5 shrink-0 text-[#1B80F3] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                  }`}
               />
             </button>
             <div
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-              }`}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
             >
               <div className="overflow-hidden">
                 <div className="px-4 pb-4 text-sm leading-relaxed text-[#64748B] sm:px-6 sm:pb-5 sm:text-base">
@@ -330,9 +347,8 @@ export function EnquiryForm({
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
             aria-invalid={Boolean(errors.fullName)}
-            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${
-              errors.fullName ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
-            }`}
+            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${errors.fullName ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
+              }`}
           />
           {errors.fullName && <p className="mt-1 text-xs text-[#EC1C25]">{errors.fullName}</p>}
         </div>
@@ -348,9 +364,8 @@ export function EnquiryForm({
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. 07X XXX XXXX"
             aria-invalid={Boolean(errors.phone)}
-            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${
-              errors.phone ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
-            }`}
+            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${errors.phone ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
+              }`}
           />
           {errors.phone && <p className="mt-1 text-xs text-[#EC1C25]">{errors.phone}</p>}
         </div>
@@ -366,9 +381,8 @@ export function EnquiryForm({
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
             aria-invalid={Boolean(errors.email)}
-            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${
-              errors.email ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
-            }`}
+            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${errors.email ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
+              }`}
           />
           {errors.email && <p className="mt-1 text-xs text-[#EC1C25]">{errors.email}</p>}
         </div>
@@ -382,9 +396,8 @@ export function EnquiryForm({
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             aria-invalid={Boolean(errors.subject)}
-            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${
-              errors.subject ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
-            }`}
+            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${errors.subject ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
+              }`}
           >
             <option value="">Select enquiry topic</option>
             <option value="General Hospital Information">General Hospital Information</option>
@@ -410,9 +423,8 @@ export function EnquiryForm({
           onChange={(e) => setMessage(e.target.value)}
           placeholder="How may our hospital reception team assist you?"
           aria-invalid={Boolean(errors.message)}
-          className={`mt-1.5 w-full rounded-lg border px-3.5 py-3 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${
-            errors.message ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
-          }`}
+          className={`mt-1.5 w-full rounded-lg border px-3.5 py-3 text-base text-[#17324D] transition placeholder:text-slate-400 focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${errors.message ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
+            }`}
         />
         {errors.message && <p className="mt-1 text-xs text-[#EC1C25]">{errors.message}</p>}
       </div>
@@ -476,48 +488,60 @@ export function LightboxModal({
 }) {
   useEffect(() => {
     if (currentIndex === null) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onChangeIndex((currentIndex + 1) % photos.length);
       if (e.key === 'ArrowLeft') onChangeIndex((currentIndex - 1 + photos.length) % photos.length);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [currentIndex, photos.length, onClose, onChangeIndex]);
 
   if (currentIndex === null) return null;
   const photo = photos[currentIndex];
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={photo.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2337]/92 p-2.5 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#0F2337]/92 p-3 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-2xl bg-[#17324D] shadow-2xl"
+        className="animate-modal-in relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[#17324D] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close gallery lightbox"
-          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-black/80 sm:right-4 sm:top-4 cursor-pointer"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-black/80 sm:right-4 sm:top-4 cursor-pointer"
         >
           <X weight="bold" className="h-5 w-5" />
         </button>
 
-        <div className="relative aspect-[4/3] w-full bg-black sm:aspect-[16/10]">
-          <img src={photo.image} alt={photo.alt} className="h-full w-full object-cover" />
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black">
+          <img
+            src={photo.image}
+            alt={photo.alt}
+            className="max-h-[calc(90dvh-6rem)] w-full object-contain"
+          />
           {photos.length > 1 && (
             <>
               <button
                 type="button"
                 onClick={() => onChangeIndex((currentIndex - 1 + photos.length) % photos.length)}
                 aria-label="Previous photograph"
-                className="absolute left-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-[#1B80F3] sm:left-3 cursor-pointer"
+                className="absolute left-2.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-[#1B80F3] sm:left-3 sm:h-11 sm:w-11 cursor-pointer"
               >
                 <CaretLeft weight="bold" className="h-5 w-5" />
               </button>
@@ -525,7 +549,7 @@ export function LightboxModal({
                 type="button"
                 onClick={() => onChangeIndex((currentIndex + 1) % photos.length)}
                 aria-label="Next photograph"
-                className="absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-[#1B80F3] sm:right-3 cursor-pointer"
+                className="absolute right-2.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-[#1B80F3] sm:right-3 sm:h-11 sm:w-11 cursor-pointer"
               >
                 <CaretRight weight="bold" className="h-5 w-5" />
               </button>
@@ -533,25 +557,46 @@ export function LightboxModal({
           )}
         </div>
 
-        <div className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div>
+        <div className="shrink-0 px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-[Manrope] text-base font-bold text-white sm:text-lg">{photo.title}</h3>
             <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD] sm:text-xs">
               {photo.category} · {currentIndex + 1} / {photos.length}
             </span>
-            <h3 className="mt-1 font-[Manrope] text-lg font-bold text-white sm:text-xl">{photo.title}</h3>
-            <p className="mt-1 text-xs text-slate-300 sm:text-sm">{photo.caption}</p>
-            <p className="mt-1 text-[11px] text-slate-400 sm:text-xs">{photo.verificationNote}</p>
           </div>
+          <p className="mt-1 line-clamp-1 text-xs text-slate-300 sm:text-sm">{photo.caption}</p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
 export function HospitalMapSection({ className = '' }: { className?: string }) {
   const [mapType, setMapType] = useState<'m' | 'k'>('m');
+  const [mapSizeKey, setMapSizeKey] = useState(0);
+  const mapWrapperRef = useRef<HTMLDivElement | null>(null);
+  const lastWidthRef = useRef<number>(0);
+
+  useEffect(() => {
+    const el = mapWrapperRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    lastWidthRef.current = el.clientWidth;
+    const observer = new ResizeObserver((entries) => {
+      const nextWidth = Math.round(entries[0]?.contentRect.width || 0);
+      if (lastWidthRef.current > 0 && Math.abs(nextWidth - lastWidthRef.current) > 60) {
+        lastWidthRef.current = nextWidth;
+        setMapSizeKey((k) => k + 1);
+      } else if (lastWidthRef.current === 0 && nextWidth > 0) {
+        lastWidthRef.current = nextWidth;
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const mapPlaceQuery = encodeURIComponent('Wellness Hospital, Seeduwa, Sri Lanka');
-  const embedSrc = `https://maps.google.com/maps?q=${mapPlaceQuery}&t=${mapType}&z=16&iwloc=A&output=embed`;
+  const embedSrc = `https://www.google.com/maps?q=${mapPlaceQuery}&t=${mapType}&z=16&iwloc=A&output=embed`;
   const openMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapPlaceQuery}`;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapPlaceQuery}`;
 
@@ -580,22 +625,20 @@ export function HospitalMapSection({ className = '' }: { className?: string }) {
               <button
                 type="button"
                 onClick={() => setMapType('m')}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                  mapType === 'm'
-                    ? 'bg-[#17324D] text-white shadow-xs'
-                    : 'text-[#64748B] hover:text-[#17324D]'
-                }`}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${mapType === 'm'
+                  ? 'bg-[#17324D] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#17324D]'
+                  }`}
               >
                 LK · Map View
               </button>
               <button
                 type="button"
                 onClick={() => setMapType('k')}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                  mapType === 'k'
-                    ? 'bg-[#17324D] text-white shadow-xs'
-                    : 'text-[#64748B] hover:text-[#17324D]'
-                }`}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${mapType === 'k'
+                  ? 'bg-[#17324D] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#17324D]'
+                  }`}
               >
                 Satellite
               </button>
@@ -625,13 +668,18 @@ export function HospitalMapSection({ className = '' }: { className?: string }) {
         </div>
 
         {/* Full-Width Interactive Map Container */}
-        <div className="relative mt-6 h-[380px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F4F7FA] shadow-[0_14px_36px_-14px_rgba(23,50,77,0.16)] sm:h-[440px] lg:h-[480px]">
+        <div
+          ref={mapWrapperRef}
+          className="relative mt-6 h-[320px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F4F7FA] shadow-[0_14px_36px_-14px_rgba(23,50,77,0.16)] sm:h-[440px] lg:h-[480px]"
+        >
           <iframe
+            key={`${mapType}-${mapSizeKey}`}
             title="Life of Wellness Hospital — No. 385, Colombo Road, Mukalangamuwa, Seeduwa"
             src={embedSrc}
-            loading="lazy"
+            width="100%"
+            height="100%"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full border-0"
+            className="absolute inset-0 block h-full w-full border-0"
             allowFullScreen
           />
         </div>

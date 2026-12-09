@@ -579,8 +579,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Confidential emotional, psychological, and family support on the journey to wellness.',
     shortDescription:
       'Mental and emotional wellbeing guidance, psychological counselling information, patient and family support, and stress management care.',
-    heroImage: '/images/hospital/counselling-support.webp',
-    heroAlt: 'Compassionate hands offering emotional support and counselling care',
+    heroImage: '/images/hospital/counselling-lounge.webp',
+    heroAlt: 'Private sunlit hospital counselling and family support suite',
     overview: [
       'True healing encompasses both physical health and emotional peace. At Life of Wellness Hospital, our Counselling & Support services recognise the emotional weight that illness, chronic treatment, and life stressors can place on individuals and their families.',
       'We provide a respectful, private, and non-judgemental environment open to people of every background, faith, and walk of life.',
@@ -894,6 +894,42 @@ export const FACILITIES: FacilityPhoto[] = [
     alt: 'Nurse attending to outpatient care with protective equipment',
     verificationNote: 'Outpatient care photography.',
   },
+  {
+    id: 'fac-reception',
+    title: 'Reception & Patient Waiting Lounge',
+    category: 'Support Spaces',
+    caption: 'Bright, welcoming reception desk and comfortable seating area for patients and visiting families.',
+    image: '/images/hospital/reception-lounge.webp',
+    alt: 'Modern hospital reception desk and bright patient waiting lounge',
+    verificationNote: 'Hospital reception and lounge photography.',
+  },
+  {
+    id: 'fac-pharmacy',
+    title: 'Hospital Pharmacy & Medication Care',
+    category: 'Patient Care',
+    caption: 'On-site pharmacy counter providing attentive prescription dispensing and patient medication guidance.',
+    image: '/images/hospital/pharmacy-care.webp',
+    alt: 'Hospital pharmacist assisting a patient at the pharmacy counter',
+    verificationNote: 'Hospital pharmacy care photography.',
+  },
+  {
+    id: 'fac-counselling',
+    title: 'Counselling & Family Support Suite',
+    category: 'Support Spaces',
+    caption: 'Quiet, private room designed for confidential emotional counselling and family care conversations.',
+    image: '/images/hospital/counselling-lounge.webp',
+    alt: 'Calm, sunlit private counselling and family support room',
+    verificationNote: 'Hospital counselling suite photography.',
+  },
+  {
+    id: 'fac-community',
+    title: 'Community Health Outreach',
+    category: 'Patient Care',
+    caption: 'Preventive health screenings and compassionate community care accessible to every neighbour.',
+    image: '/images/hospital/community-care.webp',
+    alt: 'Doctor checking blood pressure during a community health outreach session',
+    verificationNote: 'Community health outreach photography.',
+  },
 ];
 
 export const PATIENT_STORIES: PatientStory[] = [
@@ -933,8 +969,8 @@ export const HEALTH_ARTICLES: HealthArticle[] = [
     category: 'Preventive Health',
     date: 'Health Education Guide',
     readTime: '4 min read',
-    image: '/images/hospital/team-opd-care.webp',
-    imageAlt: 'Doctor and nurses discussing preventive health guidance',
+    image: '/images/hospital/community-care.webp',
+    imageAlt: 'Doctor conducting preventive blood pressure screening at community health camp',
     excerpt:
       'Early clinical conversations and regular blood pressure, glucose, and general health checks can identify silent risks long before symptoms appear.',
     content: [
@@ -999,8 +1035,8 @@ export const HEALTH_ARTICLES: HealthArticle[] = [
     category: 'Mental Wellbeing',
     date: 'Wellness & Support',
     readTime: '4 min read',
-    image: '/images/hospital/counselling-support.webp',
-    imageAlt: 'Compassionate hands providing emotional and family support',
+    image: '/images/hospital/counselling-lounge.webp',
+    imageAlt: 'Quiet sunlit private counselling room for emotional and family support',
     excerpt:
       'Why acknowledging stress, worry, and caregiver fatigue is a vital part of compassionate, whole-person healthcare.',
     content: [

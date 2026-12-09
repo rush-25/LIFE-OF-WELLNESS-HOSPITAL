@@ -16,8 +16,8 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
         subtitle="Real experiences of compassion, care, and recovery—shared respectfully and exclusively with documented patient consent."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'Patient Stories' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/counselling-support.webp"
-        imageAlt="Warm supportive lounge at Life of Wellness Hospital"
+        image="/images/hospital/community-care.webp"
+        imageAlt="Compassionate community healthcare and patient outreach at Life of Wellness Hospital"
       />
 
       <section className="bg-[#FFFFF0] py-12 sm:py-16 lg:py-24">

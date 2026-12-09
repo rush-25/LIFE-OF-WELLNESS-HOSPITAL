@@ -2,12 +2,18 @@ import { useRef, useState } from 'react';
 import {
   ArrowRight,
   CalendarCheck,
-  Clock,
+  CaretLeft,
+  CaretRight,
+  Drop,
+  Flask,
+  HandHeart,
   Heartbeat,
-  PhoneCall,
+  Pulse,
+  Siren,
   SpeakerHigh,
   SpeakerSlash,
   Stethoscope,
+  Tooth,
 } from '@phosphor-icons/react';
 import { HospitalMapSection, LightboxModal, Reveal, SectionHeading } from '../components/UI';
 import {
@@ -26,8 +32,22 @@ interface HomePageProps {
 export default function HomePage({ onNavigate }: HomePageProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const [specialtyPage, setSpecialtyPage] = useState(0);
   const bypassVideoRef = useRef<HTMLVideoElement | null>(null);
   const galleryPreview = FACILITIES.slice(0, 5);
+
+  const SPECIALTY_CARDS = [
+    { label: 'Outpatient (OPD)', route: '/services/opd' as RoutePath, icon: Stethoscope },
+    { label: 'Kidney Dialysis', route: '/services/kidney-dialysis' as RoutePath, icon: Drop },
+    { label: 'Cardiology & Bypass', route: '/services/cardiology' as RoutePath, icon: Heartbeat },
+    { label: 'Dental Care', route: '/services/dental' as RoutePath, icon: Tooth },
+    { label: 'Diagnostics', route: '/services/diagnostics' as RoutePath, icon: Flask },
+    { label: 'Emergency 24/7', route: '/services/emergency' as RoutePath, icon: Siren, isEmergency: true },
+    { label: 'Counselling & Support', route: '/services/counselling' as RoutePath, icon: HandHeart },
+  ];
+
+  const visibleSpecialties =
+    specialtyPage === 0 ? SPECIALTY_CARDS.slice(0, 6) : SPECIALTY_CARDS.slice(1, 7);
 
   const toggleVideoSound = () => {
     const video = bypassVideoRef.current;
@@ -36,14 +56,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     video.muted = nextMuted;
     setIsVideoMuted(nextMuted);
     if (video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
   };
 
   return (
     <div className="bg-[#FFFFF0] text-[#17324D]">
-      {/* SECTION 01A — MOBILE & TABLET FULL-SCREEN BRIGHT SPLIT HERO */}
-      <section className="flex min-h-[calc(100svh-64px)] flex-col bg-[#FFFFF0] lg:hidden">
+      {/* SECTION 01A — MOBILE & TABLET BRIGHT SPLIT HERO */}
+      <section className="flex flex-col bg-[#FFFFF0] lg:hidden">
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#17324D] sm:aspect-[16/9]">
           <img
             src="/images/hero-care.webp"
@@ -52,7 +72,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           />
         </div>
 
-        <div className="mx-auto flex max-w-xl flex-1 flex-col justify-center px-5 pb-10 pt-7 text-center sm:px-6 sm:pt-9">
+        <div className="mx-auto flex max-w-xl flex-col px-5 pb-6 pt-5 text-center sm:px-6 sm:pb-8 sm:pt-6">
           <div className="animate-hero-1 inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#17324D] shadow-xs">
             <span className="h-2 w-2 rounded-full bg-[#FFCA02]" />
             <span>Your Health, Our Mission</span>
@@ -97,7 +117,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             alt="Compassionate physician consulting warmly with a patient at Life of Wellness Hospital"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F2337]/92 via-[#17324D]/70 to-[#17324D]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F2337]/82 via-[#17324D]/48 to-[#17324D]/10" />
 
           <div className="relative mx-auto flex w-full max-w-[1600px] items-center px-10 pb-28 pt-20 xl:px-14">
             <div className="max-w-2xl">
@@ -141,76 +161,74 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* QUICK-ACTION SERVICE DOCK (Overlaps hero on desktop, flows cleanly on mobile) */}
-      <section className="relative z-10 pb-6 sm:pb-10 lg:-mt-14">
+      {/* OUR SPECIALTIES CAROUSEL / GRID */}
+      <section className="bg-[#FFFFF0] pb-6 pt-4 sm:pb-10 sm:pt-8 lg:pt-10">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_14px_36px_-12px_rgba(23,50,77,0.12)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            <a
-              href={HOSPITAL_INFO.phoneHref}
-              className="group flex items-start gap-4 p-5 transition hover:bg-red-50/40 sm:border-b sm:border-r sm:border-slate-200 lg:border-b-0 lg:border-r-0 lg:p-6"
-            >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#EC1C25]/20 bg-[#EC1C25]/[0.06] text-[#EC1C25] transition-transform duration-200 group-hover:scale-105">
-                <PhoneCall weight="duotone" className="h-6 w-6" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#EC1C25]">24/7 Emergency</p>
-                <p className="mt-1 font-[Plus_Jakarta_Sans] text-lg font-bold text-[#17324D] group-hover:text-[#EC1C25]">
-                  {HOSPITAL_INFO.phoneDisplay}
-                </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">Immediate 24-hour urgent response</p>
-              </div>
-            </a>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Pulse weight="bold" className="h-4 w-4 text-[#FFCA02]" />
+              <h2 className="font-[Plus_Jakarta_Sans] text-xs font-extrabold uppercase tracking-[0.16em] text-[#17324D] sm:text-sm">
+                Our Specialties
+              </h2>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('/services/opd')}
-              className="group flex items-start gap-4 p-5 text-left transition hover:bg-[#F4F7FA] sm:border-b sm:border-slate-200 lg:border-b-0 lg:p-6 cursor-pointer"
-            >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3] transition-transform duration-200 group-hover:scale-105 group-hover:border-[#1B80F3]/30">
-                <Stethoscope weight="duotone" className="h-6 w-6" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#1B80F3]">Outpatient (OPD)</p>
-                <p className="mt-1 font-[Plus_Jakarta_Sans] text-base font-bold text-[#17324D] group-hover:text-[#1B80F3]">
-                  General Consultations
-                </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">Preventive care &amp; screenings</p>
-              </div>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSpecialtyPage((prev) => (prev === 0 ? 1 : 0))}
+                aria-label="Previous specialties"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#17324D] shadow-xs transition hover:border-[#1B80F3] hover:text-[#1B80F3] cursor-pointer"
+              >
+                <CaretLeft weight="bold" className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSpecialtyPage((prev) => (prev === 1 ? 0 : 1))}
+                aria-label="Next specialties"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#17324D] shadow-xs transition hover:border-[#1B80F3] hover:text-[#1B80F3] cursor-pointer"
+              >
+                <CaretRight weight="bold" className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('/services/kidney-dialysis')}
-              className="group flex items-start gap-4 p-5 text-left transition hover:bg-[#F4F7FA] sm:border-r sm:border-slate-200 lg:border-r-0 lg:p-6 cursor-pointer"
-            >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3] transition-transform duration-200 group-hover:scale-105 group-hover:border-[#1B80F3]/30">
-                <Heartbeat weight="duotone" className="h-6 w-6" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#1B80F3]">Renal Care</p>
-                <p className="mt-1 font-[Plus_Jakarta_Sans] text-base font-bold text-[#17324D] group-hover:text-[#1B80F3]">
-                  Kidney Dialysis Unit
-                </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">Free dialysis for patients in need</p>
-              </div>
-            </button>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+            {visibleSpecialties.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.route}
+                  type="button"
+                  onClick={() => onNavigate(item.route)}
+                  className={`group relative flex min-h-[124px] flex-col items-center justify-center gap-3 rounded-2xl px-4 py-5 text-center text-white transition duration-200 hover:-translate-y-1 cursor-pointer sm:min-h-[136px] ${item.isEmergency
+                      ? 'bg-[#EC1C25] shadow-[0_12px_28px_-10px_rgba(236,28,37,0.45)] hover:bg-[#c8161e]'
+                      : 'bg-[#1B80F3] shadow-[0_12px_28px_-10px_rgba(27,128,243,0.42)] hover:bg-[#1468C9]'
+                    }`}
+                >
+                  <Icon
+                    weight="regular"
+                    className="h-8 w-8 text-white transition-transform duration-200 group-hover:scale-110"
+                  />
+                  <span className="font-[Manrope] text-xs font-semibold leading-snug text-white sm:text-sm">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact')}
-              className="group flex items-start gap-4 p-5 text-left transition hover:bg-[#F4F7FA] lg:p-6 cursor-pointer"
-            >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3] transition-transform duration-200 group-hover:scale-105 group-hover:border-[#1B80F3]/30">
-                <Clock weight="duotone" className="h-6 w-6" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#1B80F3]">Visiting Hours</p>
-                <p className="mt-1 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#17324D] group-hover:text-[#1B80F3]">
-                  9:00–11:00 AM · 4:00–6:00 PM
-                </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">No. 385, Colombo Rd, Seeduwa</p>
-              </div>
-            </button>
+          {/* Pagination Dots */}
+          <div className="mt-5 flex items-center justify-center gap-1.5">
+            {[0, 1].map((idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSpecialtyPage(idx)}
+                aria-label={`Show specialties page ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${specialtyPage === idx ? 'w-6 bg-[#FFCA02]' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+                  }`}
+              />
+            ))}
           </div>
         </div>
       </section>
