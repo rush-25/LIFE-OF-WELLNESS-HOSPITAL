@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle, Clock, MagnifyingGlass } from '@phosphor-icons/react';
-import { PageHero } from '../../../components/UI';
+import { PageHero, Reveal } from '../../../components/UI';
 import { HEALTH_ARTICLES } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
@@ -179,11 +179,16 @@ export default function NewsPage({
 
           {/* Article Grid */}
           <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-2 md:gap-8">
-            {filtered.map((article) => (
-              <article
+            {filtered.map((article, idx) => (
+              <Reveal
                 key={article.slug}
-                className="card-interactive group flex flex-col overflow-hidden"
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                delayMs={(idx % 2) * 120}
+                durationMs={1550}
+                mobileSameSide
+                className="flex"
               >
+                <article className="card-interactive group flex w-full flex-col overflow-hidden">
                 <div className="aspect-[16/9] overflow-hidden bg-[#F4F7FA]">
                   <img
                     src={article.image}
@@ -213,7 +218,8 @@ export default function NewsPage({
                     </button>
                   </div>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

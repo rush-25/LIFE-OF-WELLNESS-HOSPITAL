@@ -14,15 +14,42 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { FacilityPhoto, FaqItem, RoutePath } from '../types/hospital';
+import SelectDropdown from './ui/SelectDropdown';
+
+export { SelectDropdown };
+
+export type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'scale';
+
+const HIDDEN_STATE: Record<RevealDirection, string> = {
+  up: 'opacity-0 translate-y-9',
+  down: 'opacity-0 -translate-y-9',
+  left: 'opacity-0 -translate-x-10',
+  right: 'opacity-0 translate-x-10',
+  scale: 'opacity-0 scale-[0.95]',
+};
+
+const MOBILE_SAME_SIDE_STATE: Record<RevealDirection, string> = {
+  up: 'opacity-0 translate-y-9',
+  down: 'opacity-0 -translate-y-9',
+  left: 'opacity-0 translate-y-8 md:translate-y-0 md:-translate-x-10',
+  right: 'opacity-0 translate-y-8 md:translate-y-0 md:translate-x-10',
+  scale: 'opacity-0 scale-[0.95]',
+};
 
 export function Reveal({
   children,
   className = '',
   delayMs = 0,
+  direction = 'up',
+  durationMs = 1550,
+  mobileSameSide = false,
 }: {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  direction?: RevealDirection;
+  durationMs?: number;
+  mobileSameSide?: boolean;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
@@ -37,26 +64,27 @@ export function Reveal({
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        setVisible(entry.isIntersecting);
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const hiddenClass = mobileSameSide ? MOBILE_SAME_SIDE_STATE[direction] : HIDDEN_STATE[direction];
+
   return (
     <div
       ref={ref}
       style={{
-        transitionDelay: `${delayMs}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        transitionDuration: `${durationMs}ms`,
+        transitionDelay: visible ? `${delayMs}ms` : '0ms',
+        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
       }}
-      className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-        } ${className}`}
+      className={`transition-all will-change-transform ${
+        visible ? 'opacity-100 translate-x-0 translate-y-0 scale-100' : hiddenClass
+      } ${className}`}
     >
       {children}
     </div>
@@ -391,23 +419,23 @@ export function EnquiryForm({
           <label htmlFor="enquiry-subject" className="block text-sm font-medium text-[#17324D]">
             Subject <span className="text-[#EC1C25]">*</span>
           </label>
-          <select
+          <SelectDropdown
             id="enquiry-subject"
             value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-            aria-invalid={Boolean(errors.subject)}
-            className={`mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-base text-[#17324D] transition focus:border-[#1B80F3] focus:outline-none sm:px-4 sm:text-sm ${errors.subject ? 'border-[#EC1C25] bg-[#EC1C25]/5' : 'border-slate-300 bg-white'
-              }`}
-          >
-            <option value="">Select enquiry topic</option>
-            <option value="General Hospital Information">General Hospital Information</option>
-            <option value="Outpatient Department (OPD)">Outpatient Department (OPD)</option>
-            <option value="Kidney Dialysis Enquiry">Kidney Dialysis Enquiry</option>
-            <option value="Cardiology & Bypass Care">Cardiology &amp; Bypass Care</option>
-            <option value="Dental & Diagnostic Services">Dental &amp; Diagnostic Services</option>
-            <option value="Counselling & Patient Support">Counselling &amp; Patient Support</option>
-            <option value="Visiting Hours & Directions">Visiting Hours &amp; Directions</option>
-          </select>
+            onChange={setSubject}
+            hasError={Boolean(errors.subject)}
+            placeholder="Select enquiry topic"
+            className="mt-1.5"
+            options={[
+              'General Hospital Information',
+              'Outpatient Department (OPD)',
+              'Kidney Dialysis Enquiry',
+              'Cardiology & Bypass Care',
+              'Dental & Diagnostic Services',
+              'Counselling & Patient Support',
+              'Visiting Hours & Directions',
+            ]}
+          />
           {errors.subject && <p className="mt-1 text-xs text-[#EC1C25]">{errors.subject}</p>}
         </div>
       </div>
@@ -604,7 +632,8 @@ export function HospitalMapSection({ className = '' }: { className?: string }) {
     <section className={`border-t border-slate-200/80 bg-[#FFFFF0] py-12 sm:py-16 lg:py-20 ${className}`}>
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
         {/* Top Location Bar */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal direction="left" durationMs={1500}>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1B80F3]">
               <span className="h-[1.5px] w-6 bg-[#FFCA02]" />
@@ -665,24 +694,27 @@ export function HospitalMapSection({ className = '' }: { className?: string }) {
               <NavigationArrow weight="fill" className="h-4 w-4" />
             </a>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {/* Full-Width Interactive Map Container */}
-        <div
-          ref={mapWrapperRef}
-          className="relative mt-6 h-[320px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F4F7FA] shadow-[0_14px_36px_-14px_rgba(23,50,77,0.16)] sm:h-[440px] lg:h-[480px]"
-        >
-          <iframe
-            key={`${mapType}-${mapSizeKey}`}
-            title="Life of Wellness Hospital — No. 385, Colombo Road, Mukalangamuwa, Seeduwa"
-            src={embedSrc}
-            width="100%"
-            height="100%"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 block h-full w-full border-0"
-            allowFullScreen
-          />
-        </div>
+        <Reveal direction="up" delayMs={140} durationMs={1600}>
+          <div
+            ref={mapWrapperRef}
+            className="relative mt-6 h-[320px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F4F7FA] shadow-[0_14px_36px_-14px_rgba(23,50,77,0.16)] sm:h-[440px] lg:h-[480px]"
+          >
+            <iframe
+              key={`${mapType}-${mapSizeKey}`}
+              title="Life of Wellness Hospital — No. 385, Colombo Road, Mukalangamuwa, Seeduwa"
+              src={embedSrc}
+              width="100%"
+              height="100%"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 block h-full w-full border-0"
+              allowFullScreen
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

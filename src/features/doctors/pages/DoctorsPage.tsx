@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle, Clock, MagnifyingGlass, PhoneCall, ShieldCheck, UserCircle } from '@phosphor-icons/react';
-import { PageHero } from '../../../components/UI';
+import { PageHero, Reveal, SelectDropdown } from '../../../components/UI';
 import { DOCTORS, HOSPITAL_INFO } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
@@ -172,22 +172,17 @@ export default function DoctorsPage({
               </div>
             </div>
 
-            <div className="w-full sm:w-56">
+            <div className="w-full sm:w-64">
               <label htmlFor="doctor-specialty" className="block text-xs font-semibold text-[#17324D]">
                 Specialty
               </label>
-              <select
+              <SelectDropdown
                 id="doctor-specialty"
                 value={specialty}
-                onChange={(e) => setSpecialty(e.target.value)}
-                className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#17324D] focus:border-[#1B80F3] focus:outline-none sm:text-sm"
-              >
-                {specialties.map((spec) => (
-                  <option key={spec} value={spec}>
-                    {spec}
-                  </option>
-                ))}
-              </select>
+                onChange={setSpecialty}
+                options={specialties}
+                className="mt-1.5"
+              />
             </div>
           </div>
 
@@ -211,13 +206,20 @@ export default function DoctorsPage({
             </div>
           ) : (
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredDoctors.map((doc) => (
-                <button
+              {filteredDoctors.map((doc, idx) => (
+                <Reveal
                   key={doc.slug}
-                  type="button"
-                  onClick={() => onNavigate(`/doctors/${doc.slug}`)}
-                  className="card-interactive group flex flex-col overflow-hidden bg-gradient-to-b from-white to-[#F4F7FA]/85 text-left cursor-pointer"
+                  direction={idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'up'}
+                  delayMs={idx * 95}
+                  durationMs={1500}
+                  mobileSameSide
+                  className="flex"
                 >
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`/doctors/${doc.slug}`)}
+                    className="card-interactive group flex w-full flex-col overflow-hidden bg-gradient-to-b from-white to-[#F4F7FA]/85 text-left cursor-pointer"
+                  >
                   {/* 3-Segment Brand Color Top Bar */}
                   <div className="grid h-1.5 w-full grid-cols-3">
                     <span className="bg-[#17324D]" />
@@ -245,7 +247,8 @@ export default function DoctorsPage({
                       </span>
                     </div>
                   </div>
-                </button>
+                  </button>
+                </Reveal>
               ))}
             </div>
           )}

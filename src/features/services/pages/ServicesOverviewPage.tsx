@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, PhoneCall } from '@phosphor-icons/react';
-import { PageHero, SectionHeading } from '../../../components/UI';
+import { PageHero, Reveal, SectionHeading } from '../../../components/UI';
 import { HOSPITAL_INFO, SERVICES } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
@@ -48,11 +48,16 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-6 sm:mt-10 lg:gap-8">
-            {filtered.map((service) => (
-              <article
+            {filtered.map((service, idx) => (
+              <Reveal
                 key={service.slug}
-                className="card-interactive group flex w-full flex-col overflow-hidden sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.35rem)]"
+                direction={idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'up'}
+                delayMs={idx * 90}
+                durationMs={1500}
+                mobileSameSide
+                className="flex w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.35rem)]"
               >
+                <article className="card-interactive group flex w-full flex-col overflow-hidden">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F7FA]">
                   <img
                     src={service.heroImage}
@@ -84,7 +89,8 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
                     </button>
                   </div>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

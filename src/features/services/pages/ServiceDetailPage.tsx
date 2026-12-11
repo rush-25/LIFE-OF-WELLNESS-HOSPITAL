@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle,
+  Check,
   Clock,
   FileText,
   MapPin,
@@ -11,7 +11,7 @@ import {
   Stethoscope,
   Warning,
 } from '@phosphor-icons/react';
-import { FaqAccordion, LightboxModal, PageHero, SectionHeading } from '../../../components/UI';
+import { FaqAccordion, LightboxModal, PageHero, Reveal, SectionHeading } from '../../../components/UI';
 import { HOSPITAL_INFO, SERVICES } from '../../../data/hospitalData';
 import { FacilityPhoto, RoutePath, ServiceSlug } from '../../../types/hospital';
 
@@ -310,26 +310,34 @@ export default function ServiceDetailPage({
                   </h3>
                   <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     {servicePhotos.map((photo, idx) => (
-                      <button
+                      <Reveal
                         key={photo.id}
-                        type="button"
-                        onClick={() => setLightboxIndex(idx)}
-                        className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#1B80F3]/40 hover:shadow-md cursor-pointer"
+                        direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                        delayMs={idx * 120}
+                        durationMs={1500}
+                        mobileSameSide
+                        className="flex"
                       >
-                        <div className="aspect-[4/3] overflow-hidden bg-[#F4F7FA]">
-                          <img
-                            src={photo.image}
-                            alt={photo.alt}
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                        <div className="p-4">
-                          <h4 className="font-[Manrope] text-sm font-bold text-[#17324D] group-hover:text-[#1B80F3]">
-                            {photo.title}
-                          </h4>
-                          <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{photo.caption}</p>
-                        </div>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIndex(idx)}
+                          className="group w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#1B80F3]/40 hover:shadow-md cursor-pointer"
+                        >
+                          <div className="aspect-[4/3] overflow-hidden bg-[#F4F7FA]">
+                            <img
+                              src={photo.image}
+                              alt={photo.alt}
+                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                          </div>
+                          <div className="p-4">
+                            <h4 className="font-[Manrope] text-sm font-bold text-[#17324D] group-hover:text-[#1B80F3]">
+                              {photo.title}
+                            </h4>
+                            <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{photo.caption}</p>
+                          </div>
+                        </button>
+                      </Reveal>
                     ))}
                   </div>
                 </div>
@@ -337,49 +345,135 @@ export default function ServiceDetailPage({
 
               {/* Key Care Components */}
               <div>
-                <h3 className="font-[Manrope] text-2xl font-bold text-[#17324D]">What This Service Covers</h3>
+                <h3 className="font-[Plus_Jakarta_Sans] text-2xl font-bold text-[#17324D]">
+                  What This Service Covers
+                </h3>
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {service.features.map((feat) => (
-                    <div
-                      key={feat.title}
-                      className={`rounded-2xl border bg-white p-6 shadow-sm ${service.isEmergency && feat.statusNote
-                          ? 'border-[#EC1C25]/30'
-                          : 'border-slate-200/80'
-                        }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-[Manrope] text-lg font-bold text-[#17324D]">{feat.title}</h4>
-                        <CheckCircle
-                          weight="duotone"
-                          className={`mt-0.5 h-5 w-5 shrink-0 ${service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
-                            }`}
-                        />
-                      </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">{feat.description}</p>
-                      {feat.statusNote && (
-                        <span className="mt-3 inline-block rounded-full bg-[#F4F7FA] px-3 py-1 text-[11px] font-semibold text-[#17324D]">
-                          {feat.statusNote}
-                        </span>
-                      )}
-                    </div>
-                  ))}
+                  {service.features.map((feat, idx) => {
+                    const accents = service.isEmergency
+                      ? [
+                          {
+                            card: 'border-[#EC1C25]/25 border-t-[#EC1C25] bg-[#EC1C25]/[0.05]',
+                            badge: 'bg-[#EC1C25]/15 text-[#EC1C25]',
+                            title: 'text-[#EC1C25]',
+                          },
+                          {
+                            card: 'border-[#17324D]/20 border-t-[#17324D] bg-[#17324D]/[0.04]',
+                            badge: 'bg-[#17324D]/12 text-[#17324D]',
+                            title: 'text-[#17324D]',
+                          },
+                        ]
+                      : [
+                          {
+                            card: 'border-[#1B80F3]/20 border-t-[#1B80F3] bg-[#1B80F3]/[0.05]',
+                            badge: 'bg-[#1B80F3]/15 text-[#1B80F3]',
+                            title: 'text-[#1B80F3]',
+                          },
+                          {
+                            card: 'border-[#17324D]/20 border-t-[#17324D] bg-[#17324D]/[0.04]',
+                            badge: 'bg-[#17324D]/12 text-[#17324D]',
+                            title: 'text-[#17324D]',
+                          },
+                          {
+                            card: 'border-[#FFCA02]/45 border-t-[#FFCA02] bg-[#FFCA02]/[0.10]',
+                            badge: 'bg-[#FFCA02]/25 text-[#9A6E00]',
+                            title: 'text-[#8C6400]',
+                          },
+                        ];
+                    const theme = accents[idx % accents.length];
+                    return (
+                      <Reveal
+                        key={feat.title}
+                        direction={idx % 2 === 0 ? 'left' : 'right'}
+                        delayMs={(idx % 2) * 120}
+                        durationMs={1500}
+                        mobileSameSide
+                        className="flex"
+                      >
+                        <div
+                          className={`w-full rounded-2xl border border-t-[3.5px] p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${theme.card}`}
+                        >
+                          <div className="flex items-start gap-3.5">
+                            <span
+                              className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${theme.badge}`}
+                            >
+                              <Check weight="bold" className="h-4 w-4" />
+                            </span>
+                            <div>
+                              <h4 className={`font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug ${theme.title}`}>
+                                {feat.title}
+                              </h4>
+                              <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{feat.description}</p>
+                              {feat.statusNote && (
+                                <span className="mt-3 inline-block rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#17324D] shadow-2xs ring-1 ring-slate-200/80">
+                                  {feat.statusNote}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </Reveal>
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Patient Care Journey (if applicable) */}
               {service.careJourney && (
                 <div>
-                  <h3 className="font-[Manrope] text-2xl font-bold text-[#17324D]">Patient Care Process</h3>
-                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {service.careJourney.map((step) => (
-                      <div key={step.step} className="rounded-2xl border border-slate-200/80 bg-white p-6">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1B80F3]/10 font-[Manrope] text-xs font-extrabold text-[#1B80F3]">
-                          {step.step}
-                        </span>
-                        <h4 className="mt-3 font-[Manrope] text-base font-bold text-[#17324D]">{step.title}</h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">{step.description}</p>
-                      </div>
-                    ))}
+                  <h3 className="font-[Plus_Jakarta_Sans] text-2xl font-bold text-[#17324D]">
+                    Patient Care Process
+                  </h3>
+                  <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    {service.careJourney.map((step, idx) => {
+                      const stepThemes = [
+                        {
+                          borderLeft: 'border-l-[#1B80F3]',
+                          pill: 'bg-[#1B80F3]/10 text-[#1B80F3]',
+                          num: 'text-[#1B80F3]/15',
+                        },
+                        {
+                          borderLeft: 'border-l-[#17324D]',
+                          pill: 'bg-[#17324D]/10 text-[#17324D]',
+                          num: 'text-[#17324D]/12',
+                        },
+                        {
+                          borderLeft: 'border-l-[#FFCA02]',
+                          pill: 'bg-[#FFCA02]/25 text-[#8C6400]',
+                          num: 'text-[#FFCA02]/35',
+                        },
+                      ];
+                      const st = stepThemes[idx % stepThemes.length];
+                      return (
+                        <Reveal
+                          key={step.step}
+                          direction={idx % 2 === 0 ? 'left' : 'right'}
+                          delayMs={(idx % 2) * 120}
+                          durationMs={1500}
+                          className="flex"
+                        >
+                          <div
+                            className={`relative w-full overflow-hidden rounded-2xl border border-slate-200/90 border-l-4 ${st.borderLeft} bg-white p-6 shadow-[0_12px_28px_-14px_rgba(23,50,77,0.14)] transition duration-200 hover:-translate-y-0.5 hover:shadow-md`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`pointer-events-none absolute right-4 top-2 font-[Plus_Jakarta_Sans] text-5xl font-extrabold leading-none ${st.num}`}
+                            >
+                              {step.step}
+                            </span>
+                            <span
+                              className={`inline-flex items-center rounded-full px-3 py-1 font-[Plus_Jakarta_Sans] text-[11px] font-bold uppercase tracking-wider ${st.pill}`}
+                            >
+                              Step {step.step}
+                            </span>
+                            <h4 className="relative mt-3.5 font-[Plus_Jakarta_Sans] text-base font-bold text-[#17324D]">
+                              {step.title}
+                            </h4>
+                            <p className="relative mt-2 text-sm leading-relaxed text-[#64748B]">{step.description}</p>
+                          </div>
+                        </Reveal>
+                      );
+                    })}
                   </div>
                 </div>
               )}

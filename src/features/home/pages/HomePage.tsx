@@ -9,6 +9,7 @@ import {
   HandHeart,
   Heartbeat,
   Pulse,
+  ShieldCheck,
   Siren,
   SpeakerHigh,
   SpeakerSlash,
@@ -201,8 +202,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   type="button"
                   onClick={() => onNavigate(item.route)}
                   className={`group relative flex min-h-[124px] flex-col items-center justify-center gap-3 rounded-2xl px-4 py-5 text-center text-white transition duration-200 hover:-translate-y-1 cursor-pointer sm:min-h-[136px] ${item.isEmergency
-                      ? 'bg-[#EC1C25] shadow-[0_12px_28px_-10px_rgba(236,28,37,0.45)] hover:bg-[#c8161e]'
-                      : 'bg-[#1B80F3] shadow-[0_12px_28px_-10px_rgba(27,128,243,0.42)] hover:bg-[#1468C9]'
+                    ? 'bg-[#EC1C25] shadow-[0_12px_28px_-10px_rgba(236,28,37,0.45)] hover:bg-[#c8161e]'
+                    : 'bg-[#1B80F3] shadow-[0_12px_28px_-10px_rgba(27,128,243,0.42)] hover:bg-[#1468C9]'
                     }`}
                 >
                   <Icon
@@ -236,84 +237,82 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* SECTION 02 — ABOUT & FOUNDING HERITAGE */}
       <section className="bg-[#FFFFF0] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <Reveal className="lg:col-span-6">
-              <div className="grid grid-cols-12 gap-3 sm:gap-4">
-                <div className="col-span-12 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left: Single Clean Framed Photo + Floating Trust Badge */}
+            <Reveal direction="left" durationMs={1650} className="lg:col-span-6">
+              <div className="relative mx-auto max-w-xl pb-6 lg:mx-0 lg:max-w-none">
+                {/* Soft Dotted Accent Top-Right */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-4 -top-4 hidden h-24 w-24 opacity-40 sm:block"
+                  style={{
+                    backgroundImage: 'radial-gradient(#1B80F3 1.5px, transparent 1.5px)',
+                    backgroundSize: '12px 12px',
+                  }}
+                />
+                {/* Soft Offset Backdrop Bottom-Left */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 -left-3 right-6 top-6 rounded-3xl bg-[#1B80F3]/8 sm:-left-5"
+                />
+
+                {/* Main Hospital Photo */}
+                <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_20px_50px_-15px_rgba(23,50,77,0.18)]">
                   <img
                     src="/images/hospital/campus/campus-exterior.webp"
                     alt="Life of Wellness Hospital building in Seeduwa, Sri Lanka"
-                    className="aspect-[16/10] w-full object-cover"
+                    className="aspect-[16/11] w-full object-cover"
                   />
                 </div>
-                <div className="col-span-7 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <img
-                    src="/images/hospital/campus/campus-entrance-pharmacy.webp"
-                    alt="Main hospital entrance and on-site pharmacy"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                </div>
-                <div className="col-span-5 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <img
-                    src="/images/hospital/facilities/ward-beds.webp"
-                    alt="Clean inpatient care ward at Life of Wellness Hospital"
-                    className="aspect-[16/10] h-full w-full object-cover"
-                  />
+
+                {/* Floating Highlight Card */}
+                <div className="relative z-10 ml-auto mr-3 -mt-9 flex w-fit items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-[0_18px_40px_-12px_rgba(23,50,77,0.2)] sm:mr-6 sm:-mt-10 sm:px-5 sm:py-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1B80F3]/10 text-[#1B80F3]">
+                    <ShieldCheck weight="duotone" className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="font-[Plus_Jakarta_Sans] text-sm font-bold text-[#17324D] sm:text-base">
+                      Compassionate Care
+                    </p>
+                    <p className="text-xs font-medium text-[#64748B]">Free &amp; Accessible Healthcare</p>
+                  </div>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal delayMs={80} className="lg:col-span-6">
-              <SectionHeading
-                eyebrow="About Life of Wellness Hospital"
-                title="Healthcare Built on Compassion, Accessible to Everyone"
-              />
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#64748B] sm:text-base">
-                <p>
-                  Located along Colombo Road in Mukalangamuwa, Seeduwa, Life of Wellness Hospital operates under the
-                  trusted guidance of the <strong className="text-[#17324D]">CGC Foundation</strong> and{' '}
-                  <strong className="text-[#17324D]">Christ&apos;s Gospel Church Sri Lanka</strong>, guided by a clear
-                  motto: <strong className="text-[#17324D]">Your Health, Our Mission</strong>.
-                </p>
-                <p>
-                  Founded through the humanitarian calling of{' '}
-                  <strong className="text-[#17324D]">Rev. Prophet W.A.D. Kingsley</strong>, the hospital serves people
-                  from every religion, ethnicity, caste, and background—providing free Outpatient (OPD) consultations,
-                  life-saving Kidney Dialysis, and Bypass Heart Surgeries for vulnerable individuals in need.
-                </p>
+            {/* Right: Editorial Intro & Single CTA */}
+            <Reveal direction="right" delayMs={150} durationMs={1650} className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#1B80F3]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1B80F3]">
+                <span className="h-2 w-2 rounded-full bg-[#1B80F3]" />
+                <span>About Us</span>
               </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-4 border-y border-slate-200 py-5 sm:grid-cols-4">
-                {[
-                  { value: '24/7', label: 'Emergency & Care' },
-                  { value: '7', label: 'Clinical Units' },
-                  { value: 'Free', label: 'Care for Those in Need' },
-                  { value: 'Seeduwa', label: 'Colombo Rd (A3)' },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-[Plus_Jakarta_Sans] text-xl font-extrabold text-[#1B80F3] sm:text-2xl">
-                      {stat.value}
-                    </p>
-                    <p className="mt-0.5 text-xs font-medium text-[#64748B]">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
+              <h2 className="mt-4 font-[Plus_Jakarta_Sans] text-3xl font-extrabold leading-[1.12] tracking-tight text-[#17324D] sm:text-4xl lg:text-[2.75rem]">
+                Welcome to
+                <span className="block text-[#1B80F3]">Life of Wellness Hospital</span>
+              </h2>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <p className="mt-3.5 flex items-center gap-2 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#17324D] sm:text-base">
+                <Heartbeat weight="duotone" className="h-5 w-5 shrink-0 text-[#FFCA02]" />
+                <span>Your Health, Our Mission — Seeduwa, Sri Lanka</span>
+              </p>
+
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+                Operating under the <strong className="text-[#17324D]">CGC Foundation</strong> and{' '}
+                <strong className="text-[#17324D]">Christ&apos;s Gospel Church Sri Lanka</strong>, and founded through
+                the humanitarian calling of <strong className="text-[#17324D]">Rev. Prophet W.A.D. Kingsley</strong>, we
+                provide free Outpatient (OPD) consultations, life-saving Kidney Dialysis, and Bypass Heart Surgeries to
+                people in need regardless of religion, ethnicity, caste, or background.
+              </p>
+
+              <div className="mt-7">
                 <button
                   type="button"
                   onClick={() => onNavigate('/about')}
                   className="btn-navy w-full sm:w-auto"
                 >
-                  <span>Read Our Story</span>
+                  <span>Learn More About Us</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/services')}
-                  className="btn-secondary w-full sm:w-auto"
-                >
-                  <span>View All Services</span>
                 </button>
               </div>
             </Reveal>
@@ -344,7 +343,10 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             {SERVICES.map((service, idx) => (
               <Reveal
                 key={service.slug}
-                delayMs={idx * 45}
+                direction={idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'up'}
+                delayMs={idx * 90}
+                durationMs={1500}
+                mobileSameSide
                 className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
               >
                 <article className="card-interactive group flex h-full flex-col overflow-hidden">
@@ -362,9 +364,15 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   </div>
 
                   <div className="flex flex-1 flex-col items-center p-5 text-center sm:p-6">
-                    <h3 className="font-[Plus_Jakarta_Sans] text-lg font-bold text-[#17324D] transition group-hover:text-[#1B80F3] sm:text-xl">
+                    <span className="inline-flex items-center rounded-full bg-[#1B80F3]/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1B80F3]">
+                      {service.category}
+                    </span>
+                    <h3 className="mt-2.5 font-[Plus_Jakarta_Sans] text-lg font-bold text-[#17324D] transition group-hover:text-[#1B80F3] sm:text-xl">
                       {service.title}
                     </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#64748B] sm:text-sm">
+                      {service.tagline}
+                    </p>
                     <div className="mt-4 w-full border-t border-slate-100 pt-3.5">
                       <button
                         type="button"
@@ -387,26 +395,29 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <section className="bg-[#17324D] py-14 text-white sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
+            <Reveal direction="left" durationMs={1650} className="lg:col-span-5">
               <SectionHeading
                 eyebrow="Our Phased Mission"
                 title="Life-Saving Care for Those in Need"
                 light
               />
 
-              <div className="mt-7 space-y-3">
+              <div className="relative mt-7 space-y-3.5">
                 {[
                   {
+                    num: '01',
                     stage: '1st Stage',
                     title: 'Website Launch — 23rd December',
                     summary: 'Digital access and community healthcare outreach.',
                   },
                   {
+                    num: '02',
                     stage: '2nd Stage',
                     title: 'Free Kidney Dialysis Services',
                     summary: 'Life-saving renal care for underprivileged patients.',
                   },
                   {
+                    num: '03',
                     stage: '3rd Stage',
                     title: 'Free Bypass Heart Surgeries',
                     summary: 'Essential cardiac surgery free of financial barriers.',
@@ -414,21 +425,24 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 ].map((phase) => (
                   <div
                     key={phase.stage}
-                    className="flex items-start gap-4 rounded-xl border border-white/12 bg-white/[0.05] px-5 py-4"
+                    className="flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 transition hover:border-[#1B80F3]/45 hover:bg-white/[0.09]"
                   >
-                    <span className="mt-0.5 shrink-0 rounded-full bg-[#FFCA02]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FFCA02]">
-                      {phase.stage}
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFCA02] font-[Plus_Jakarta_Sans] text-xs font-extrabold text-[#17324D] shadow-sm">
+                      {phase.num}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-[Plus_Jakarta_Sans] text-base font-bold text-white">{phase.title}</h3>
-                      <p className="mt-0.5 text-xs text-slate-300">{phase.summary}</p>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                        {phase.stage}
+                      </span>
+                      <h3 className="mt-0.5 font-[Plus_Jakarta_Sans] text-base font-bold text-white">{phase.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-300">{phase.summary}</p>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7">
+            <Reveal direction="right" delayMs={180} durationMs={1650} className="lg:col-span-7">
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F2337] shadow-2xl">
                 <div className="relative aspect-video w-full bg-black">
                   <video
@@ -487,7 +501,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   </button>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -512,29 +526,31 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(0)}
-              className="group relative overflow-hidden rounded-xl border border-slate-200 text-left lg:col-span-7 cursor-pointer"
-            >
-              <img
-                src={galleryPreview[0].image}
-                alt={galleryPreview[0].alt}
-                className="aspect-[16/11] h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2337]/85 via-[#0F2337]/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
-                  {galleryPreview[0].category}
-                </p>
-                <h3 className="mt-1 font-[Plus_Jakarta_Sans] text-lg font-bold text-white sm:text-2xl">
-                  {galleryPreview[0].title}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-xs text-slate-200 sm:text-sm">{galleryPreview[0].caption}</p>
-              </div>
-            </button>
+            <Reveal direction="left" durationMs={1650} className="lg:col-span-7">
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(0)}
+                className="group relative h-full w-full overflow-hidden rounded-xl border border-slate-200 text-left cursor-pointer"
+              >
+                <img
+                  src={galleryPreview[0].image}
+                  alt={galleryPreview[0].alt}
+                  className="aspect-[16/11] h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2337]/85 via-[#0F2337]/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                    {galleryPreview[0].category}
+                  </p>
+                  <h3 className="mt-1 font-[Plus_Jakarta_Sans] text-lg font-bold text-white sm:text-2xl">
+                    {galleryPreview[0].title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-200 sm:text-sm">{galleryPreview[0].caption}</p>
+                </div>
+              </button>
+            </Reveal>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-5">
+            <Reveal direction="right" delayMs={160} durationMs={1650} className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-5">
               {galleryPreview.slice(1).map((item, idx) => (
                 <button
                   key={item.id}
@@ -545,7 +561,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   <img
                     src={item.image}
                     alt={item.alt}
-                    className="aspect-[4/3] h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    className="aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F2337]/85 via-transparent to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
@@ -556,7 +572,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </button>
               ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -582,7 +598,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {GOVERNING_BOARD.map((member, idx) => (
-              <Reveal key={member.name} delayMs={idx * 55}>
+              <Reveal key={member.name} direction="up" delayMs={idx * 100} durationMs={1500}>
                 <div className="card-interactive group flex h-full flex-col overflow-hidden">
                   <div className="aspect-[4/4] overflow-hidden bg-slate-100">
                     <img
@@ -592,8 +608,10 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1B80F3]">{member.role}</p>
-                    <h3 className="mt-1 font-[Plus_Jakarta_Sans] text-base font-bold text-[#17324D]">{member.name}</h3>
+                    <span className="inline-flex w-fit items-center rounded-full bg-[#1B80F3]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1B80F3]">
+                      {member.role}
+                    </span>
+                    <h3 className="mt-2 font-[Plus_Jakarta_Sans] text-base font-bold text-[#17324D]">{member.name}</h3>
                     <p className="mt-1 text-xs text-[#64748B]">{member.org}</p>
                   </div>
                 </div>
@@ -624,7 +642,13 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {HEALTH_ARTICLES.slice(0, 3).map((article, idx) => (
-              <Reveal key={article.slug} delayMs={idx * 65}>
+              <Reveal
+                key={article.slug}
+                direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                delayMs={idx * 110}
+                durationMs={1600}
+                mobileSameSide
+              >
                 <article className="card-interactive group flex h-full flex-col overflow-hidden">
                   <div className="aspect-[16/10] overflow-hidden bg-slate-100">
                     <img
@@ -635,8 +659,10 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
-                      <span className="font-semibold text-[#1B80F3]">{article.category}</span>
-                      <span>{article.readTime}</span>
+                      <span className="inline-flex items-center rounded-full bg-[#1B80F3]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#1B80F3]">
+                        {article.category}
+                      </span>
+                      <span className="font-medium">{article.readTime}</span>
                     </div>
                     <h3 className="mt-2.5 font-[Plus_Jakarta_Sans] text-base font-bold leading-snug text-[#17324D] transition group-hover:text-[#1B80F3] sm:text-lg">
                       {article.title}

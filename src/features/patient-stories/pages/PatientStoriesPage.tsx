@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CaretLeft, CaretRight, HandHeart, Quotes } from '@phosphor-icons/react';
-import { PageHero, SectionHeading } from '../../../components/UI';
+import { PageHero, Reveal, SectionHeading } from '../../../components/UI';
 import { PATIENT_STORIES } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
@@ -23,7 +23,8 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
       <section className="bg-[#FFFFF0] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {/* Featured Story Carousel */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:rounded-3xl sm:p-10 lg:p-12">
+          <Reveal direction="up" durationMs={1600}>
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:rounded-3xl sm:p-10 lg:p-12">
             <div className="flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F7FA] px-3.5 py-1.5 text-xs font-semibold text-[#1B80F3] sm:px-4">
                 <HandHeart weight="duotone" className="h-4 w-4 shrink-0" />
@@ -64,8 +65,9 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
                   <CaretRight weight="bold" className="h-5 w-5" />
                 </button>
               </div>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* All Story Cards */}
           <div className="mt-14">

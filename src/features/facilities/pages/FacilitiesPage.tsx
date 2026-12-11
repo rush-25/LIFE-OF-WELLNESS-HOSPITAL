@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowsOutSimple } from '@phosphor-icons/react';
-import { LightboxModal, PageHero } from '../../../components/UI';
+import { LightboxModal, PageHero, Reveal } from '../../../components/UI';
 import { FACILITIES } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
@@ -68,14 +68,19 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
           {/* Gallery Grid */}
           <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visiblePhotos.map((photo, idx) => (
-              <button
+              <Reveal
                 key={photo.id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className={`card-interactive group relative overflow-hidden text-left cursor-pointer ${
-                  idx === 0 && category === 'All' ? 'md:col-span-2' : ''
-                }`}
+                direction={idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'up'}
+                delayMs={(idx % 3) * 110}
+                durationMs={1500}
+                mobileSameSide
+                className={idx === 0 && category === 'All' ? 'md:col-span-2 flex' : 'flex'}
               >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="card-interactive group relative w-full overflow-hidden text-left cursor-pointer"
+                >
                 <div className={`relative overflow-hidden bg-[#F4F7FA] ${idx === 0 && category === 'All' ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
                   <img
                     src={photo.image}
@@ -93,7 +98,8 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
                   <h2 className="mt-1 font-[Manrope] text-lg font-bold text-[#17324D]">{photo.title}</h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">{photo.caption}</p>
                 </div>
-              </button>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>

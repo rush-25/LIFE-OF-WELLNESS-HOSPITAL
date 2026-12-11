@@ -1,5 +1,5 @@
 import { Clock, EnvelopeSimple, MapPin, PhoneCall, Warning } from '@phosphor-icons/react';
-import { EnquiryForm, HospitalMapSection, PageHero } from '../../../components/UI';
+import { EnquiryForm, HospitalMapSection, PageHero, Reveal } from '../../../components/UI';
 import { HOSPITAL_INFO } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
@@ -20,56 +20,62 @@ export default function ContactPage({ onNavigate }: { onNavigate: (route: RouteP
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
           {/* Quick Contact Cards */}
           <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
-            <a
-              href={HOSPITAL_INFO.phoneHref}
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:border-[#1B80F3]"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
-                <PhoneCall weight="duotone" className="h-6 w-6" />
-              </div>
-              <h2 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">Telephone</h2>
-              <p className="mt-1 font-[Manrope] text-xl font-extrabold text-[#1B80F3]">
-                {HOSPITAL_INFO.phoneDisplay}
-              </p>
-              <p className="mt-2 text-xs text-[#64748B]">Tap to call hospital reception directly.</p>
-            </a>
+            <Reveal direction="left" durationMs={1500} mobileSameSide className="flex">
+              <a
+                href={HOSPITAL_INFO.phoneHref}
+                className="w-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:border-[#1B80F3]"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
+                  <PhoneCall weight="duotone" className="h-6 w-6" />
+                </div>
+                <h2 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">Telephone</h2>
+                <p className="mt-1 font-[Manrope] text-xl font-extrabold text-[#1B80F3]">
+                  {HOSPITAL_INFO.phoneDisplay}
+                </p>
+                <p className="mt-2 text-xs text-[#64748B]">Tap to call hospital reception directly.</p>
+              </a>
+            </Reveal>
 
-            <a
-              href={HOSPITAL_INFO.emailHref}
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:border-[#1B80F3]"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
-                <EnvelopeSimple weight="duotone" className="h-6 w-6" />
-              </div>
-              <h2 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">Email Address</h2>
-              <p className="mt-1 break-all font-[Manrope] text-base font-bold text-[#1B80F3]">
-                {HOSPITAL_INFO.email}
-              </p>
-              <p className="mt-2 text-xs text-[#64748B]">For general hospital enquiries and information.</p>
-            </a>
+            <Reveal direction="up" delayMs={120} durationMs={1500} mobileSameSide className="flex">
+              <a
+                href={HOSPITAL_INFO.emailHref}
+                className="w-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:border-[#1B80F3]"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
+                  <EnvelopeSimple weight="duotone" className="h-6 w-6" />
+                </div>
+                <h2 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">Email Address</h2>
+                <p className="mt-1 break-all font-[Manrope] text-base font-bold text-[#1B80F3]">
+                  {HOSPITAL_INFO.email}
+                </p>
+                <p className="mt-2 text-xs text-[#64748B]">For general hospital enquiries and information.</p>
+              </a>
+            </Reveal>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
-                <Clock weight="duotone" className="h-6 w-6" />
+            <Reveal direction="right" delayMs={240} durationMs={1500} mobileSameSide className="flex">
+              <div className="w-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-[#F4F7FA] text-[#1B80F3]">
+                  <Clock weight="duotone" className="h-6 w-6" />
+                </div>
+                <h2 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">Visiting &amp; Hospital Hours</h2>
+                <p className="mt-1 text-sm font-semibold text-[#17324D]">Hospital &amp; Emergency: Open 24/7</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
+                  <strong className="text-[#17324D]">Patient Visiting Hours:</strong>
+                  <br />
+                  Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 6:00 PM
+                </p>
               </div>
-              <h2 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">Visiting &amp; Hospital Hours</h2>
-              <p className="mt-1 text-sm font-semibold text-[#17324D]">Hospital &amp; Emergency: Open 24/7</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
-                <strong className="text-[#17324D]">Patient Visiting Hours:</strong>
-                <br />
-                Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 6:00 PM
-              </p>
-            </div>
+            </Reveal>
           </div>
 
           {/* Main Two-Column Section: Form + Location/Directions */}
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <Reveal direction="left" durationMs={1600} className="lg:col-span-7">
               <h2 className="mb-4 font-[Manrope] text-2xl font-bold text-[#17324D]">Send a General Enquiry</h2>
               <EnquiryForm onNavigatePrivacy={() => onNavigate('/privacy-policy')} />
-            </div>
+            </Reveal>
 
-            <div className="space-y-6 lg:col-span-5">
+            <Reveal direction="right" delayMs={150} durationMs={1600} className="space-y-6 lg:col-span-5">
               <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                 <div className="flex items-start gap-3.5">
                   <MapPin weight="duotone" className="mt-1 h-5 w-5 shrink-0 text-[#1B80F3]" />
@@ -134,7 +140,7 @@ export default function ContactPage({ onNavigate }: { onNavigate: (route: RouteP
                   .
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

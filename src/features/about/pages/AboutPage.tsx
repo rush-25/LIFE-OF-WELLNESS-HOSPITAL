@@ -172,46 +172,48 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             subtitle="The principles that shape every consultation, clinical procedure, and patient interaction."
           />
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_VALUES.map((val, idx) => {
-              const accents = [
-                {
-                  card: 'border-[#1B80F3]/20 border-t-[#1B80F3] bg-[#1B80F3]/[0.05]',
-                  badge: 'bg-[#1B80F3]/15 text-[#1B80F3]',
-                  title: 'text-[#1B80F3]',
-                },
-                {
-                  card: 'border-[#17324D]/20 border-t-[#17324D] bg-[#17324D]/[0.04]',
-                  badge: 'bg-[#17324D]/12 text-[#17324D]',
-                  title: 'text-[#17324D]',
-                },
-                {
-                  card: 'border-[#FFCA02]/45 border-t-[#FFCA02] bg-[#FFCA02]/[0.10]',
-                  badge: 'bg-[#FFCA02]/25 text-[#9A6E00]',
-                  title: 'text-[#8C6400]',
-                },
-              ];
-              const theme = accents[idx % accents.length];
-              return (
-                <div
-                  key={val.title}
-                  className={`rounded-2xl border border-t-[3.5px] p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${theme.card}`}
-                >
-                  <div className="flex items-start gap-3.5">
-                    <span
-                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${theme.badge}`}
+              {CORE_VALUES.map((val, idx) => {
+                const accents = [
+                  {
+                    card: 'border-[#1B80F3]/20 border-t-[#1B80F3] bg-[#1B80F3]/[0.05]',
+                    badge: 'bg-[#1B80F3]/15 text-[#1B80F3]',
+                    title: 'text-[#1B80F3]',
+                  },
+                  {
+                    card: 'border-[#17324D]/20 border-t-[#17324D] bg-[#17324D]/[0.04]',
+                    badge: 'bg-[#17324D]/12 text-[#17324D]',
+                    title: 'text-[#17324D]',
+                  },
+                  {
+                    card: 'border-[#FFCA02]/45 border-t-[#FFCA02] bg-[#FFCA02]/[0.10]',
+                    badge: 'bg-[#FFCA02]/25 text-[#9A6E00]',
+                    title: 'text-[#8C6400]',
+                  },
+                ];
+                const theme = accents[idx % accents.length];
+                const dir = idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'up';
+                return (
+                  <Reveal key={val.title} direction={dir} delayMs={idx * 100} durationMs={1500} mobileSameSide>
+                    <div
+                      className={`h-full rounded-2xl border border-t-[3.5px] p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${theme.card}`}
                     >
-                      <Check weight="bold" className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <h3 className={`font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug ${theme.title}`}>
-                        {val.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{val.description}</p>
+                      <div className="flex items-start gap-3.5">
+                        <span
+                          className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${theme.badge}`}
+                        >
+                          <Check weight="bold" className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <h3 className={`font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug ${theme.title}`}>
+                            {val.title}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{val.description}</p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
+                  </Reveal>
+                );
+              })}
           </div>
         </div>
       </section>
@@ -323,36 +325,39 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
                     },
                   ][idx % 3];
                   const Icon = stageConfig.icon;
+                  const dir = idx === 0 ? 'left' : idx === 2 ? 'right' : 'up';
                   return (
-                    <div key={phase.stage} className="relative flex flex-col items-start md:items-center">
-                      {/* Circular Milestone Node */}
-                      <div
-                        className={`relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-full shadow-md ${stageConfig.node}`}
-                      >
-                        <Icon weight="duotone" className="h-5 w-5" />
-                      </div>
+                    <Reveal key={phase.stage} direction={dir} delayMs={idx * 130} durationMs={1600} mobileSameSide className="flex">
+                      <div className="relative flex w-full flex-col items-start md:items-center">
+                        {/* Circular Milestone Node */}
+                        <div
+                          className={`relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-full shadow-md ${stageConfig.node}`}
+                        >
+                          <Icon weight="duotone" className="h-5 w-5" />
+                        </div>
 
-                      {/* Elevated White Stage Card */}
-                      <div
-                        className={`relative flex w-full flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/90 border-l-4 ${stageConfig.borderLeft} bg-white p-6 shadow-[0_14px_34px_-14px_rgba(23,50,77,0.12)] transition duration-200 hover:-translate-y-0.5 hover:shadow-lg`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute right-4 top-2 font-[Plus_Jakarta_Sans] text-5xl font-extrabold leading-none ${stageConfig.num}`}
+                        {/* Elevated White Stage Card */}
+                        <div
+                          className={`relative flex w-full flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/90 border-l-4 ${stageConfig.borderLeft} bg-white p-6 shadow-[0_14px_34px_-14px_rgba(23,50,77,0.12)] transition duration-200 hover:-translate-y-0.5 hover:shadow-lg`}
                         >
-                          0{idx + 1}
-                        </span>
-                        <span
-                          className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${stageConfig.pill}`}
-                        >
-                          {phase.stage}
-                        </span>
-                        <h3 className="relative mt-4 font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug text-[#17324D]">
-                          {phase.title}
-                        </h3>
-                        <p className="relative mt-2.5 text-sm leading-relaxed text-[#64748B]">{phase.description}</p>
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute right-4 top-2 font-[Plus_Jakarta_Sans] text-5xl font-extrabold leading-none ${stageConfig.num}`}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span
+                            className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${stageConfig.pill}`}
+                          >
+                            {phase.stage}
+                          </span>
+                          <h3 className="relative mt-4 font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug text-[#17324D]">
+                            {phase.title}
+                          </h3>
+                          <p className="relative mt-2.5 text-sm leading-relaxed text-[#64748B]">{phase.description}</p>
+                        </div>
                       </div>
-                    </div>
+                    </Reveal>
                   );
                 })}
               </div>
