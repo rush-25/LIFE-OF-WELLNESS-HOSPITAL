@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import {
   ArrowRight,
+  ArrowsOutSimple,
   Check,
   CheckCircle,
   Drop,
@@ -10,11 +12,14 @@ import {
   PhoneCall,
   ShieldCheck,
 } from '@phosphor-icons/react';
-import { PageHero, Reveal, SectionHeading } from '../../../components/UI';
+import { LightboxModal, PageHero, Reveal, SectionHeading } from '../../../components/UI';
 import { CORE_VALUES, FACILITIES, GOVERNING_BOARD, HOSPITAL_INFO, HOSPITAL_PHASES } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
 
 export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const facilityPreview = FACILITIES.slice(0, 3);
+
   return (
     <div>
       {/* 1. Hero: Our Story */}
@@ -171,7 +176,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             title="Our Core Values"
             subtitle="The principles that shape every consultation, clinical procedure, and patient interaction."
           />
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 flex flex-wrap justify-center gap-5">
               {CORE_VALUES.map((val, idx) => {
                 const accents = [
                   {
@@ -193,7 +198,14 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
                 const theme = accents[idx % accents.length];
                 const dir = idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'up';
                 return (
-                  <Reveal key={val.title} direction={dir} delayMs={idx * 100} durationMs={1500} mobileSameSide>
+                  <Reveal
+                    key={val.title}
+                    direction={dir}
+                    delayMs={idx * 100}
+                    durationMs={1500}
+                    mobileSameSide
+                    className="flex w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)]"
+                  >
                     <div
                       className={`h-full rounded-2xl border border-t-[3.5px] p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${theme.card}`}
                     >
@@ -385,14 +397,46 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             </button>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-3 sm:gap-6">
-            {FACILITIES.slice(0, 3).map((item) => (
-              <div key={item.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <img src={item.image} alt={item.alt} className="aspect-[4/3] w-full object-cover" />
-                <div className="p-5">
-                  <h3 className="font-[Manrope] text-base font-bold text-[#17324D]">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{item.caption}</p>
-                </div>
-              </div>
+            {facilityPreview.map((item, idx) => (
+              <Reveal
+                key={item.id}
+                direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                delayMs={idx * 120}
+                durationMs={1500}
+                mobileSameSide
+                className="flex"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-[#17324D] text-left shadow-[0_18px_42px_-16px_rgba(23,50,77,0.22)] transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-[#1B80F3]/60 cursor-pointer sm:aspect-[5/4]"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2337]/92 via-[#0F2337]/30 to-transparent" />
+
+                  {/* Top Row: Frosted Category Pill + Expand Icon */}
+                  <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full border border-white/25 bg-[#0F2337]/55 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                      {item.category}
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#0F2337]/55 text-white backdrop-blur-md transition group-hover:bg-[#1B80F3]">
+                      <ArrowsOutSimple weight="bold" className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  {/* Bottom Editorial Title Overlay */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                    <div className="mb-2.5 h-[3px] w-8 rounded-full bg-[#FFCA02] transition-all duration-300 group-hover:w-12" />
+                    <h3 className="font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug text-white">
+                      {item.title}
+                    </h3>
+                  </div>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -428,6 +472,13 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
           </div>
         </div>
       </section>
+
+      <LightboxModal
+        photos={facilityPreview}
+        currentIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
     </div>
   );
 }

@@ -348,7 +348,7 @@ export default function ServiceDetailPage({
                 <h3 className="font-[Plus_Jakarta_Sans] text-2xl font-bold text-[#17324D]">
                   What This Service Covers
                 </h3>
-                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="mt-6 flex flex-wrap justify-center gap-5">
                   {service.features.map((feat, idx) => {
                     const accents = service.isEmergency
                       ? [
@@ -388,7 +388,7 @@ export default function ServiceDetailPage({
                         delayMs={(idx % 2) * 120}
                         durationMs={1500}
                         mobileSameSide
-                        className="flex"
+                        className="flex w-full sm:w-[calc(50%-0.625rem)]"
                       >
                         <div
                           className={`w-full rounded-2xl border border-t-[3.5px] p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${theme.card}`}

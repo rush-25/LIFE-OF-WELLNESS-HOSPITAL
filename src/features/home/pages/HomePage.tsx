@@ -364,15 +364,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   </div>
 
                   <div className="flex flex-1 flex-col items-center p-5 text-center sm:p-6">
-                    <span className="inline-flex items-center rounded-full bg-[#1B80F3]/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1B80F3]">
-                      {service.category}
-                    </span>
-                    <h3 className="mt-2.5 font-[Plus_Jakarta_Sans] text-lg font-bold text-[#17324D] transition group-hover:text-[#1B80F3] sm:text-xl">
+                    <h3 className="font-[Plus_Jakarta_Sans] text-lg font-bold text-[#17324D] transition group-hover:text-[#1B80F3] sm:text-xl">
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#64748B] sm:text-sm">
-                      {service.tagline}
-                    </p>
                     <div className="mt-4 w-full border-t border-slate-100 pt-3.5">
                       <button
                         type="button"

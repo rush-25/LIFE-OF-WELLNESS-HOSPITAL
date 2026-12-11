@@ -205,7 +205,7 @@ export default function DoctorsPage({
               </button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-6">
               {filteredDoctors.map((doc, idx) => (
                 <Reveal
                   key={doc.slug}
@@ -213,7 +213,7 @@ export default function DoctorsPage({
                   delayMs={idx * 95}
                   durationMs={1500}
                   mobileSameSide
-                  className="flex"
+                  className="flex w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
                   <button
                     type="button"

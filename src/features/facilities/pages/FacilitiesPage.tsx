@@ -66,7 +66,7 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
           </div>
 
           {/* Gallery Grid */}
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-5 sm:mt-10 sm:gap-6">
             {visiblePhotos.map((photo, idx) => (
               <Reveal
                 key={photo.id}
@@ -74,7 +74,11 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
                 delayMs={(idx % 3) * 110}
                 durationMs={1500}
                 mobileSameSide
-                className={idx === 0 && category === 'All' ? 'md:col-span-2 flex' : 'flex'}
+                className={
+                  idx === 0 && category === 'All'
+                    ? 'flex w-full lg:w-[calc(66.666%-0.5rem)]'
+                    : 'flex w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]'
+                }
               >
                 <button
                   type="button"
