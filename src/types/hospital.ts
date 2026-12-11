@@ -1,73 +1,8 @@
-export type RoutePath =
-  | '/'
-  | '/about'
-  | '/services'
-  | '/services/opd'
-  | '/services/kidney-dialysis'
-  | '/services/cardiology'
-  | '/services/dental'
-  | '/services/diagnostics'
-  | '/services/emergency'
-  | '/services/counselling'
-  | '/doctors'
-  | '/facilities'
-  | '/patient-stories'
-  | '/news'
-  | '/contact'
-  | '/privacy-policy'
-  | `/doctors/${string}`
-  | `/news/${string}`;
+export * from './navigation';
+export * from './doctor';
+export * from './service';
 
-export type ServiceSlug =
-  | 'opd'
-  | 'kidney-dialysis'
-  | 'cardiology'
-  | 'dental'
-  | 'diagnostics'
-  | 'emergency'
-  | 'counselling';
-
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-export interface ServiceFeature {
-  title: string;
-  description: string;
-  statusNote?: string;
-}
-
-export interface CareStep {
-  step: string;
-  title: string;
-  description: string;
-}
-
-export interface ServiceItem {
-  slug: ServiceSlug;
-  route: RoutePath;
-  title: string;
-  shortTitle: string;
-  category: 'Primary Care' | 'Specialist Care' | 'Diagnostics' | 'Urgent Care' | 'Support Care';
-  tagline: string;
-  shortDescription: string;
-  heroImage: string;
-  heroAlt: string;
-  overview: string[];
-  features: ServiceFeature[];
-  careJourney?: CareStep[];
-  accessInfo: {
-    hours: string;
-    location: string;
-    referralNote: string;
-    contactPhone: string;
-  };
-  teamNote: string;
-  clinicalNotice: string;
-  faqs: FaqItem[];
-  isEmergency?: boolean;
-}
+import { RoutePath } from './navigation';
 
 export interface DepartmentItem {
   id: string;
@@ -77,21 +12,6 @@ export interface DepartmentItem {
   serviceRoute: RoutePath;
   leadStatus: string;
   image: string;
-}
-
-export interface DoctorProfile {
-  slug: string;
-  name: string;
-  designation: string;
-  specialty: string;
-  department: string;
-  serviceRoute: RoutePath;
-  qualifications: string;
-  registrationNote: string;
-  consultationHours: string;
-  bio: string;
-  focusAreas: string[];
-  verificationStatus: string;
 }
 
 export interface FacilityPhoto {

@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle, Heart, Hospital, PhoneCall, ShieldCheck } from '@phosphor-icons/react';
-import { PageHero, Reveal, SectionHeading } from '../components/UI';
-import { CORE_VALUES, FACILITIES, GOVERNING_BOARD, HOSPITAL_INFO, HOSPITAL_PHASES } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { PageHero, Reveal, SectionHeading } from '../../../components/UI';
+import { CORE_VALUES, FACILITIES, GOVERNING_BOARD, HOSPITAL_INFO, HOSPITAL_PHASES } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
   return (
@@ -13,7 +13,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
         subtitle="Founded in Seeduwa, Sri Lanka to extend quality medical care, dignity, and hope to every person in need—without discrimination."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'About Us' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/campus-exterior.webp"
+        image="/images/hospital/campus/campus-exterior.webp"
         imageAlt="Life of Wellness Hospital building in Seeduwa"
       />
 
@@ -43,7 +43,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             <Reveal delayMs={100} className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lg">
                 <img
-                  src="/images/hospital/campus-entrance-pharmacy.webp"
+                  src="/images/hospital/campus/campus-entrance-pharmacy.webp"
                   alt="Life of Wellness Hospital main entrance and pharmacy in Seeduwa"
                   className="aspect-[16/10] w-full object-cover"
                 />
@@ -66,7 +66,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
               <div className="lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md">
                   <img
-                    src="/images/founder-kingsley.webp"
+                    src="/images/hospital/doctors/founder-kingsley.webp"
                     alt="Rev. Prophet W.A.D. Kingsley, Founder of Life of Wellness Hospital"
                     className="aspect-[4/3] w-full object-cover object-top"
                   />
@@ -201,7 +201,7 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <img
-                  src="/images/hospital/reception-lounge.webp"
+                  src="/images/hospital/campus/reception-lounge.webp"
                   alt="Welcoming reception and patient lounge at Life of Wellness Hospital in Seeduwa"
                   className="aspect-[4/3] w-full object-cover"
                 />

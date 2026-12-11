@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, PhoneCall } from '@phosphor-icons/react';
-import { PageHero, SectionHeading } from '../components/UI';
-import { HOSPITAL_INFO, SERVICES } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { PageHero, SectionHeading } from '../../../components/UI';
+import { HOSPITAL_INFO, SERVICES } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 const CATEGORIES = ['All', 'Primary Care', 'Specialist Care', 'Diagnostics', 'Urgent Care', 'Support Care'] as const;
 
@@ -20,7 +20,7 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
         subtitle="Compassionate medical care across outpatient consultations, kidney dialysis, cardiovascular pathways, dental care, diagnostics, urgent guidance, and counselling."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'Our Services' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/team-opd-care.webp"
+        image="/images/hospital/doctors/team-opd-care.webp"
         imageAlt="Doctor consulting with a patient"
       />
 

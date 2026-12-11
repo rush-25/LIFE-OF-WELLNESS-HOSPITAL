@@ -1,7 +1,7 @@
 import { Clock, EnvelopeSimple, MapPin, PhoneCall, Warning } from '@phosphor-icons/react';
-import { EnquiryForm, HospitalMapSection, PageHero } from '../components/UI';
-import { HOSPITAL_INFO } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { EnquiryForm, HospitalMapSection, PageHero } from '../../../components/UI';
+import { HOSPITAL_INFO } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 export default function ContactPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
   return (
@@ -12,7 +12,7 @@ export default function ContactPage({ onNavigate }: { onNavigate: (route: RouteP
         subtitle="Reach our Seeduwa reception team by telephone, email, or our general online enquiry form."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'Contact Us' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/campus-entrance-pharmacy.webp"
+        image="/images/hospital/campus/campus-entrance-pharmacy.webp"
         imageAlt="Life of Wellness Hospital entrance in Seeduwa"
       />
 

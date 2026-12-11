@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { CaretLeft, CaretRight, HandHeart, Quotes } from '@phosphor-icons/react';
-import { PageHero, SectionHeading } from '../components/UI';
-import { PATIENT_STORIES } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { PageHero, SectionHeading } from '../../../components/UI';
+import { PATIENT_STORIES } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -16,7 +16,7 @@ export default function PatientStoriesPage({ onNavigate }: { onNavigate: (route:
         subtitle="Real experiences of compassion, care, and recovery—shared respectfully and exclusively with documented patient consent."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'Patient Stories' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/community-care.webp"
+        image="/images/hospital/patient-care/community-care.webp"
         imageAlt="Compassionate community healthcare and patient outreach at Life of Wellness Hospital"
       />
 

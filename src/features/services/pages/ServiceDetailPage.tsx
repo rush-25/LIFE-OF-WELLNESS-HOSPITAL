@@ -11,26 +11,26 @@ import {
   Stethoscope,
   Warning,
 } from '@phosphor-icons/react';
-import { FaqAccordion, LightboxModal, PageHero, SectionHeading } from '../components/UI';
-import { HOSPITAL_INFO, SERVICES } from '../data/hospitalData';
-import { FacilityPhoto, RoutePath, ServiceSlug } from '../types/hospital';
+import { FaqAccordion, LightboxModal, PageHero, SectionHeading } from '../../../components/UI';
+import { HOSPITAL_INFO, SERVICES } from '../../../data/hospitalData';
+import { FacilityPhoto, RoutePath, ServiceSlug } from '../../../types/hospital';
 
 const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: string; caption: string }[]> = {
   opd: [
     {
-      src: '/images/hospital/team-opd-care.webp',
+      src: '/images/hospital/doctors/team-opd-care.webp',
       alt: 'Outpatient physician and nursing team consulting warmly',
       title: 'Outpatient Consultations',
       caption: 'General medical evaluations and attentive follow-up.',
     },
     {
-      src: '/images/hospital/opd-nurse-patient.webp',
+      src: '/images/hospital/patient-care/opd-nurse-patient.webp',
       alt: 'Nurse assisting an outpatient with clinical preparation',
       title: 'OPD Nursing Care',
       caption: 'Calm, respectful patient preparation and vitals checks.',
     },
     {
-      src: '/images/hospital/pharmacy-care.webp',
+      src: '/images/hospital/facilities/pharmacy-care.webp',
       alt: 'Hospital pharmacist assisting a patient at the counter',
       title: 'On-Site Pharmacy',
       caption: 'Convenient prescription dispensing and guidance.',
@@ -38,19 +38,19 @@ const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: 
   ],
   'kidney-dialysis': [
     {
-      src: '/images/hospital/dialysis-unit.webp',
+      src: '/images/hospital/departments/dialysis-unit.webp',
       alt: 'Modern hemodialysis treatment stations at Life of Wellness Hospital',
       title: 'Hemodialysis Suite',
       caption: 'Modern dialysis stations built for hygiene and comfort.',
     },
     {
-      src: '/images/hospital/dialysis-treatment.webp',
+      src: '/images/hospital/patient-care/dialysis-treatment.webp',
       alt: 'Patient receiving monitored kidney dialysis treatment',
       title: 'Monitored Renal Care',
       caption: 'Continuous supervision by trained renal nurses.',
     },
     {
-      src: '/images/hospital/dialysis-consultation.webp',
+      src: '/images/hospital/departments/dialysis-consultation.webp',
       alt: 'Nephrologist explaining kidney care and dialysis schedule to a patient',
       title: 'Nephrology Consultation',
       caption: 'Personalised kidney care review and treatment planning.',
@@ -58,19 +58,19 @@ const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: 
   ],
   cardiology: [
     {
-      src: '/images/hospital/cardiac-cath-lab.webp',
+      src: '/images/hospital/departments/cardiac-cath-lab.webp',
       alt: 'Cardiology catheterisation and diagnostic imaging suite',
       title: 'Cardiac Imaging Suite',
       caption: 'Focused cardiovascular diagnostics and evaluation.',
     },
     {
-      src: '/images/hospital/surgical-theatre.webp',
+      src: '/images/hospital/departments/surgical-theatre.webp',
       alt: 'Surgical team operating inside equipped hospital theatre',
       title: 'Surgical Theatre',
       caption: 'Dedicated theatre readiness for cardiac procedures.',
     },
     {
-      src: '/images/hospital/icu-critical-care.webp',
+      src: '/images/hospital/departments/icu-critical-care.webp',
       alt: 'Doctors and nurses monitoring patients in intensive care unit',
       title: 'Post-Operative Care',
       caption: 'Round-the-clock monitoring during cardiac recovery.',
@@ -78,19 +78,19 @@ const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: 
   ],
   dental: [
     {
-      src: '/images/hospital/dental-care.webp',
+      src: '/images/hospital/departments/dental-care.webp',
       alt: 'Dentist examining a patient in the dental care suite',
       title: 'Dental Consultation',
       caption: 'Gentle preventive and general oral healthcare.',
     },
     {
-      src: '/images/hospital/dental-suite.webp',
+      src: '/images/hospital/departments/dental-suite.webp',
       alt: 'Dentist preparing sterilised instruments beside a modern dental chair',
       title: 'Sterilised Dental Suite',
       caption: 'Modern dental treatment chair and strict instrument hygiene.',
     },
     {
-      src: '/images/hospital/dental-imaging.webp',
+      src: '/images/hospital/departments/dental-imaging.webp',
       alt: 'Dentist reviewing digital dental X-ray on monitor with patient',
       title: 'Digital Dental Imaging',
       caption: 'Clear oral diagnostics and treatment explanation.',
@@ -98,19 +98,19 @@ const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: 
   ],
   diagnostics: [
     {
-      src: '/images/hospital/diagnostics-lab.webp',
+      src: '/images/hospital/departments/diagnostics-lab.webp',
       alt: 'Clinical laboratory technologists analysing diagnostic samples',
       title: 'Clinical Laboratory',
       caption: 'Accurate haematology, biochemistry, and microscopy.',
     },
     {
-      src: '/images/hospital/diagnostics-imaging.webp',
+      src: '/images/hospital/departments/diagnostics-imaging.webp',
       alt: 'Radiologist conducting a diagnostic ultrasound examination',
       title: 'Ultrasound & Imaging',
       caption: 'Structured diagnostic imaging for timely clinical clarity.',
     },
     {
-      src: '/images/hospital/diagnostics-blood-test.webp',
+      src: '/images/hospital/departments/diagnostics-blood-test.webp',
       alt: 'Clinical nurse preparing a blood test in a clean phlebotomy room',
       title: 'Phlebotomy & Sample Care',
       caption: 'Hygienic, attentive blood and specimen collection.',
@@ -118,19 +118,19 @@ const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: 
   ],
   emergency: [
     {
-      src: '/images/hospital/emergency-entrance.webp',
+      src: '/images/hospital/departments/emergency-entrance.webp',
       alt: 'Life of Wellness Hospital 24/7 emergency entrance',
       title: '24/7 Emergency Access',
       caption: 'Accessible Seeduwa entrance open day and night.',
     },
     {
-      src: '/images/hospital/emergency-defibrillator.webp',
+      src: '/images/hospital/departments/emergency-defibrillator.webp',
       alt: 'Nurse holding cardiac defibrillator paddles next to monitor',
       title: 'Resuscitation Readiness',
       caption: 'Immediate cardiac and urgent response equipment.',
     },
     {
-      src: '/images/hospital/icu-critical-care.webp',
+      src: '/images/hospital/departments/icu-critical-care.webp',
       alt: 'Critical care doctors and nurses monitoring a patient',
       title: 'Critical Stabilisation',
       caption: 'Coordinated physician and nursing triage team.',
@@ -138,19 +138,19 @@ const SERVICE_GALLERIES: Record<ServiceSlug, { src: string; alt: string; title: 
   ],
   counselling: [
     {
-      src: '/images/hospital/counselling-lounge.webp',
+      src: '/images/hospital/facilities/counselling-lounge.webp',
       alt: 'Private sunlit hospital counselling and family support suite',
       title: 'Private Counselling Suite',
       caption: 'Quiet, confidential room for emotional wellbeing.',
     },
     {
-      src: '/images/hospital/counselling-family.webp',
+      src: '/images/hospital/patient-care/counselling-family.webp',
       alt: 'Counsellor speaking supportively with a patient and family member',
       title: 'Family & Caregiver Guidance',
       caption: 'Supportive sessions for patients and loved ones.',
     },
     {
-      src: '/images/hospital/counselling-support.webp',
+      src: '/images/hospital/patient-care/counselling-support.webp',
       alt: 'Compassionate hands offering emotional and caregiver support',
       title: 'Empathetic Emotional Care',
       caption: 'Respectful, non-judgemental support through recovery.',
@@ -174,7 +174,7 @@ export default function ServiceDetailPage({
   const servicePhotos: FacilityPhoto[] = (SERVICE_GALLERIES[service.slug] || []).map((item, idx) => ({
     id: `${service.slug}-photo-${idx}`,
     title: item.title,
-    category: service.shortTitle,
+    category: service.slug === 'counselling' ? 'Support Spaces' : 'Clinical Suites',
     caption: item.caption,
     image: item.src,
     alt: item.alt,
@@ -261,7 +261,7 @@ export default function ServiceDetailPage({
                     <video
                       ref={videoRef}
                       src="/videos/bypass-surgery.mp4"
-                      poster="/images/hospital/cardiac-cath-lab.webp"
+                      poster="/images/hospital/departments/cardiac-cath-lab.webp"
                       autoPlay
                       muted={isVideoMuted}
                       loop

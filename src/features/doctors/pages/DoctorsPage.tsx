@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle, Clock, MagnifyingGlass, PhoneCall, ShieldCheck, UserCircle } from '@phosphor-icons/react';
-import { PageHero } from '../components/UI';
-import { DOCTORS, HOSPITAL_INFO } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { PageHero } from '../../../components/UI';
+import { DOCTORS, HOSPITAL_INFO } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 export default function DoctorsPage({
   selectedSlug,
@@ -144,7 +144,7 @@ export default function DoctorsPage({
         subtitle="Search by department or clinical specialty. Verified physician profiles and schedules are published upon confirmation by hospital management."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'Doctors & Medical Team' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/team-opd-care.webp"
+        image="/images/hospital/doctors/team-opd-care.webp"
         imageAlt="Compassionate physician consulting with a patient"
       />
 

@@ -15,15 +15,15 @@ import {
   Stethoscope,
   Tooth,
 } from '@phosphor-icons/react';
-import { HospitalMapSection, LightboxModal, Reveal, SectionHeading } from '../components/UI';
+import { HospitalMapSection, LightboxModal, Reveal, SectionHeading } from '../../../components/UI';
 import {
   FACILITIES,
   GOVERNING_BOARD,
   HEALTH_ARTICLES,
   HOSPITAL_INFO,
   SERVICES,
-} from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+} from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 interface HomePageProps {
   onNavigate: (route: RoutePath) => void;
@@ -66,7 +66,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <section className="flex flex-col bg-[#FFFFF0] lg:hidden">
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#17324D] sm:aspect-[16/9]">
           <img
-            src="/images/hero-care.webp"
+            src="/images/hospital/patient-care/hero-care.webp"
             alt="Compassionate physician consulting warmly with a patient at Life of Wellness Hospital"
             className="h-full w-full object-cover object-center"
           />
@@ -113,7 +113,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <section className="relative hidden bg-[#17324D] lg:block">
         <div className="relative flex min-h-[calc(100svh-76px)] items-center overflow-hidden">
           <img
-            src="/images/hero-care.webp"
+            src="/images/hospital/patient-care/hero-care.webp"
             alt="Compassionate physician consulting warmly with a patient at Life of Wellness Hospital"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
@@ -241,21 +241,21 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <div className="grid grid-cols-12 gap-3 sm:gap-4">
                 <div className="col-span-12 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                   <img
-                    src="/images/hospital/campus-exterior.webp"
+                    src="/images/hospital/campus/campus-exterior.webp"
                     alt="Life of Wellness Hospital building in Seeduwa, Sri Lanka"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <div className="col-span-7 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                   <img
-                    src="/images/hospital/campus-entrance-pharmacy.webp"
+                    src="/images/hospital/campus/campus-entrance-pharmacy.webp"
                     alt="Main hospital entrance and on-site pharmacy"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <div className="col-span-5 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                   <img
-                    src="/images/hospital/ward-beds.webp"
+                    src="/images/hospital/facilities/ward-beds.webp"
                     alt="Clean inpatient care ward at Life of Wellness Hospital"
                     className="aspect-[16/10] h-full w-full object-cover"
                   />
@@ -434,7 +434,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   <video
                     ref={bypassVideoRef}
                     src="/videos/bypass-surgery.mp4"
-                    poster="/images/hospital/cardiac-cath-lab.webp"
+                    poster="/images/hospital/departments/cardiac-cath-lab.webp"
                     autoPlay
                     muted={isVideoMuted}
                     loop

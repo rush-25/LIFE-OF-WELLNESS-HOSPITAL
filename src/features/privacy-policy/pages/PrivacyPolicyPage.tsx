@@ -1,6 +1,6 @@
-import { PageHero } from '../components/UI';
-import { HOSPITAL_INFO } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { PageHero } from '../../../components/UI';
+import { HOSPITAL_INFO } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 export default function PrivacyPolicyPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
   return (

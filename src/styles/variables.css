@@ -1,0 +1,16 @@
+:root {
+  --color-ivory: #FFFFF0;
+  --color-brand-blue: #1B80F3;
+  --color-brand-blue-dark: #1468C9;
+  --color-brand-red: #EC1C25;
+  --color-brand-yellow: #FFCA02;
+  --color-navy: #17324D;
+  --color-navy-deep: #0F2337;
+  --color-slate-body: #64748B;
+  --color-surface-light: #F4F7FA;
+  --color-white: #FFFFFF;
+
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}

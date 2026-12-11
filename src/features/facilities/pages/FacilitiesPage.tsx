@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowsOutSimple } from '@phosphor-icons/react';
-import { LightboxModal, PageHero } from '../components/UI';
-import { FACILITIES } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { LightboxModal, PageHero } from '../../../components/UI';
+import { FACILITIES } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 const FACILITY_CATS = ['All', 'Campus', 'Clinical Suites', 'Patient Care', 'Support Spaces'] as const;
 
@@ -41,7 +41,7 @@ export default function FacilitiesPage({ onNavigate }: { onNavigate: (route: Rou
         subtitle="Explore our serene clinical suites, patient care areas, and calm support lounges designed around hygiene, accessibility, and dignity."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'Facilities' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/campus-exterior.webp"
+        image="/images/hospital/campus/campus-exterior.webp"
         imageAlt="Modern hospital building exterior"
       />
 

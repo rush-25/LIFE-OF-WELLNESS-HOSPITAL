@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle, Clock, MagnifyingGlass } from '@phosphor-icons/react';
-import { PageHero } from '../components/UI';
-import { HEALTH_ARTICLES } from '../data/hospitalData';
-import { RoutePath } from '../types/hospital';
+import { PageHero } from '../../../components/UI';
+import { HEALTH_ARTICLES } from '../../../data/hospitalData';
+import { RoutePath } from '../../../types/hospital';
 
 export default function NewsPage({
   selectedSlug,
@@ -139,7 +139,7 @@ export default function NewsPage({
         subtitle="Thoughtful, accessible health guidance to support preventive wellness, family caregiving, and informed clinical conversations."
         breadcrumbs={[{ label: 'Home', route: '/' }, { label: 'News & Health Insights' }]}
         onNavigate={onNavigate}
-        image="/images/hospital/diagnostics-lab.webp"
+        image="/images/hospital/departments/diagnostics-lab.webp"
         imageAlt="Physician reviewing health information"
       />
 
