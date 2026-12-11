@@ -149,9 +149,30 @@ export function MegaMenuPanel({
   if (!openDropdown) return null;
 
   return (
-    <div className="absolute left-1/2 top-full z-50 hidden w-full max-w-[780px] -translate-x-1/2 px-4 pt-2 lg:block">
-      <div className="animate-dropdown-in relative grid grid-cols-12 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-15px_rgba(23,50,77,0.24)]">
-        <div className="col-span-5 flex flex-col justify-center px-7 py-6">
+    <div className="absolute left-1/2 top-full z-50 hidden w-full max-w-[820px] -translate-x-1/2 px-4 pt-2 lg:block">
+      <div className="animate-dropdown-in relative flex min-h-[320px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-15px_rgba(23,50,77,0.24)]">
+        {/* Right-Aligned Feature Photograph */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-[64%] overflow-hidden bg-[#F4F7FA]">
+          <img
+            src={NAV_MEGA_MENUS[openDropdown].image}
+            alt={NAV_MEGA_MENUS[openDropdown].title}
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0F2337]/35 to-transparent" />
+        </div>
+
+        {/* Ultra-Smooth Multi-Stop White Feather Overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255,255,255,0.96) 43%, rgba(255,255,255,0.72) 53%, rgba(255,255,255,0.22) 65%, rgba(255,255,255,0) 76%)',
+          }}
+        />
+
+        {/* Left: Clean Navigation Links */}
+        <div className="relative z-10 flex w-[46%] flex-col justify-center px-7 py-6">
           <ul className="space-y-1">
             {NAV_MEGA_MENUS[openDropdown].items.map((item) => {
               const activeItem = !item.sectionId && !item.facilityCategory && currentRoute === item.route;
@@ -177,18 +198,10 @@ export function MegaMenuPanel({
           </ul>
         </div>
 
-        <div className="relative col-span-7 min-h-[310px] overflow-hidden bg-[#F4F7FA]">
-          <img
-            src={NAV_MEGA_MENUS[openDropdown].image}
-            alt={NAV_MEGA_MENUS[openDropdown].title}
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-white via-white/75 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F2337]/65 via-[#0F2337]/25 to-transparent" />
-          <span className="pointer-events-none absolute bottom-4 left-6 font-[Plus_Jakarta_Sans] text-base font-bold text-white drop-shadow-[0_2px_8px_rgba(15,35,55,0.7)]">
-            {NAV_MEGA_MENUS[openDropdown].title}
-          </span>
-        </div>
+        {/* Bottom-Center Section Title */}
+        <span className="pointer-events-none absolute bottom-4 left-[44%] z-10 font-[Plus_Jakarta_Sans] text-base font-bold text-white drop-shadow-[0_2px_8px_rgba(15,35,55,0.75)]">
+          {NAV_MEGA_MENUS[openDropdown].title}
+        </span>
       </div>
     </div>
   );
