@@ -66,9 +66,13 @@ export default function ServicesOverviewPage({ onNavigate }: { onNavigate: (rout
                   )}
                 </div>
                 <div className="flex flex-1 flex-col items-center p-6 text-center">
-                  <h2 className="font-[Plus_Jakarta_Sans] text-xl font-bold text-[#17324D] transition group-hover:text-[#1B80F3]">
+                  <span className="inline-flex items-center rounded-full bg-[#1B80F3]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1B80F3]">
+                    {service.category}
+                  </span>
+                  <h2 className="mt-3 font-[Plus_Jakarta_Sans] text-xl font-bold text-[#17324D] transition group-hover:text-[#1B80F3]">
                     {service.title}
                   </h2>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#64748B]">{service.tagline}</p>
                   <div className="mt-5 flex w-full items-center justify-center border-t border-slate-100 pt-4">
                     <button
                       type="button"

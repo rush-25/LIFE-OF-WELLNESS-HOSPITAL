@@ -188,7 +188,7 @@ export default function ServiceDetailPage({
     video.muted = nextMuted;
     setIsVideoMuted(nextMuted);
     if (video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
   };
 
@@ -342,19 +342,17 @@ export default function ServiceDetailPage({
                   {service.features.map((feat) => (
                     <div
                       key={feat.title}
-                      className={`rounded-2xl border bg-white p-6 shadow-sm ${
-                        service.isEmergency && feat.statusNote
+                      className={`rounded-2xl border bg-white p-6 shadow-sm ${service.isEmergency && feat.statusNote
                           ? 'border-[#EC1C25]/30'
                           : 'border-slate-200/80'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <h4 className="font-[Manrope] text-lg font-bold text-[#17324D]">{feat.title}</h4>
                         <CheckCircle
                           weight="duotone"
-                          className={`mt-0.5 h-5 w-5 shrink-0 ${
-                            service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
-                          }`}
+                          className={`mt-0.5 h-5 w-5 shrink-0 ${service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
+                            }`}
                         />
                       </div>
                       <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">{feat.description}</p>
@@ -422,11 +420,10 @@ export default function ServiceDetailPage({
             <aside className="lg:col-span-4">
               <div className="space-y-6 lg:sticky lg:top-28">
                 <div
-                  className={`rounded-2xl border p-6 shadow-sm ${
-                    service.isEmergency
+                  className={`rounded-2xl border p-6 shadow-sm ${service.isEmergency
                       ? 'border-[#EC1C25]/35 bg-white'
                       : 'border-slate-200/80 bg-white'
-                  }`}
+                    }`}
                 >
                   <h3 className="font-[Manrope] text-lg font-bold text-[#17324D]">How to Access This Service</h3>
 
@@ -434,9 +431,8 @@ export default function ServiceDetailPage({
                     <div className="flex items-start gap-3">
                       <Clock
                         weight="duotone"
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
-                        }`}
+                        className={`mt-0.5 h-4 w-4 shrink-0 ${service.isEmergency ? 'text-[#EC1C25]' : 'text-[#1B80F3]'
+                          }`}
                       />
                       <div>
                         <p className="font-semibold text-[#17324D]">Operating Hours</p>

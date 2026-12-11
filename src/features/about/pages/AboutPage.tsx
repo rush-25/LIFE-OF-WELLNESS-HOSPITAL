@@ -1,4 +1,15 @@
-import { ArrowRight, CheckCircle, Heart, Hospital, PhoneCall, ShieldCheck } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  Check,
+  CheckCircle,
+  Drop,
+  Globe,
+  Heart,
+  Heartbeat,
+  Hospital,
+  PhoneCall,
+  ShieldCheck,
+} from '@phosphor-icons/react';
 import { PageHero, Reveal, SectionHeading } from '../../../components/UI';
 import { CORE_VALUES, FACILITIES, GOVERNING_BOARD, HOSPITAL_INFO, HOSPITAL_PHASES } from '../../../data/hospitalData';
 import { RoutePath } from '../../../types/hospital';
@@ -160,16 +171,47 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
             title="Our Core Values"
             subtitle="The principles that shape every consultation, clinical procedure, and patient interaction."
           />
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_VALUES.map((val, idx) => (
-              <div key={val.title} className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4F7FA] text-xs font-bold text-[#1B80F3]">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">{val.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{val.description}</p>
-              </div>
-            ))}
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CORE_VALUES.map((val, idx) => {
+              const accents = [
+                {
+                  card: 'border-[#1B80F3]/20 border-t-[#1B80F3] bg-[#1B80F3]/[0.05]',
+                  badge: 'bg-[#1B80F3]/15 text-[#1B80F3]',
+                  title: 'text-[#1B80F3]',
+                },
+                {
+                  card: 'border-[#17324D]/20 border-t-[#17324D] bg-[#17324D]/[0.04]',
+                  badge: 'bg-[#17324D]/12 text-[#17324D]',
+                  title: 'text-[#17324D]',
+                },
+                {
+                  card: 'border-[#FFCA02]/45 border-t-[#FFCA02] bg-[#FFCA02]/[0.10]',
+                  badge: 'bg-[#FFCA02]/25 text-[#9A6E00]',
+                  title: 'text-[#8C6400]',
+                },
+              ];
+              const theme = accents[idx % accents.length];
+              return (
+                <div
+                  key={val.title}
+                  className={`rounded-2xl border border-t-[3.5px] p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${theme.card}`}
+                >
+                  <div className="flex items-start gap-3.5">
+                    <span
+                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${theme.badge}`}
+                    >
+                      <Check weight="bold" className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <h3 className={`font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug ${theme.title}`}>
+                        {val.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{val.description}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -248,19 +290,72 @@ export default function AboutPage({ onNavigate }: { onNavigate: (route: RoutePat
               title="Hospital Phases of Operation"
               subtitle="Our phased journey of expanding accessible, free life-saving healthcare across Sri Lanka."
             />
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {HOSPITAL_PHASES.map((phase) => (
-                <div
-                  key={phase.stage}
-                  className="flex flex-col rounded-2xl border border-slate-200/80 bg-[#F4F7FA] p-6 shadow-sm"
-                >
-                  <span className="inline-flex w-fit items-center rounded-full bg-[#1B80F3]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1B80F3]">
-                    {phase.stage}
-                  </span>
-                  <h3 className="mt-4 font-[Manrope] text-lg font-bold text-[#17324D]">{phase.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">{phase.description}</p>
-                </div>
-              ))}
+            <div className="relative mt-10">
+              {/* Horizontal Milestone Connector Line on Desktop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[16%] right-[16%] top-6 hidden h-[2px] bg-gradient-to-r from-[#1B80F3]/40 via-[#17324D]/35 to-[#FFCA02]/70 md:block"
+              />
+
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {HOSPITAL_PHASES.map((phase, idx) => {
+                  const stageConfig = [
+                    {
+                      icon: Globe,
+                      node: 'bg-[#1B80F3] text-white ring-4 ring-[#1B80F3]/15',
+                      borderLeft: 'border-l-[#1B80F3]',
+                      pill: 'bg-[#1B80F3]/10 text-[#1B80F3]',
+                      num: 'text-[#1B80F3]/15',
+                    },
+                    {
+                      icon: Drop,
+                      node: 'bg-[#17324D] text-white ring-4 ring-[#17324D]/12',
+                      borderLeft: 'border-l-[#17324D]',
+                      pill: 'bg-[#17324D]/10 text-[#17324D]',
+                      num: 'text-[#17324D]/12',
+                    },
+                    {
+                      icon: Heartbeat,
+                      node: 'bg-[#FFCA02] text-[#17324D] ring-4 ring-[#FFCA02]/25',
+                      borderLeft: 'border-l-[#FFCA02]',
+                      pill: 'bg-[#FFCA02]/25 text-[#8C6400]',
+                      num: 'text-[#FFCA02]/35',
+                    },
+                  ][idx % 3];
+                  const Icon = stageConfig.icon;
+                  return (
+                    <div key={phase.stage} className="relative flex flex-col items-start md:items-center">
+                      {/* Circular Milestone Node */}
+                      <div
+                        className={`relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-full shadow-md ${stageConfig.node}`}
+                      >
+                        <Icon weight="duotone" className="h-5 w-5" />
+                      </div>
+
+                      {/* Elevated White Stage Card */}
+                      <div
+                        className={`relative flex w-full flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/90 border-l-4 ${stageConfig.borderLeft} bg-white p-6 shadow-[0_14px_34px_-14px_rgba(23,50,77,0.12)] transition duration-200 hover:-translate-y-0.5 hover:shadow-lg`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute right-4 top-2 font-[Plus_Jakarta_Sans] text-5xl font-extrabold leading-none ${stageConfig.num}`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${stageConfig.pill}`}
+                        >
+                          {phase.stage}
+                        </span>
+                        <h3 className="relative mt-4 font-[Plus_Jakarta_Sans] text-lg font-bold leading-snug text-[#17324D]">
+                          {phase.title}
+                        </h3>
+                        <p className="relative mt-2.5 text-sm leading-relaxed text-[#64748B]">{phase.description}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

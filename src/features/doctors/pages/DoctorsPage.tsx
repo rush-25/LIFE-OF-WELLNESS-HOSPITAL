@@ -218,11 +218,11 @@ export default function DoctorsPage({
                   onClick={() => onNavigate(`/doctors/${doc.slug}`)}
                   className="card-interactive group flex flex-col overflow-hidden bg-gradient-to-b from-white to-[#F4F7FA]/85 text-left cursor-pointer"
                 >
-                  {/* 3-Segment Logo Color Top Bar */}
+                  {/* 3-Segment Brand Color Top Bar */}
                   <div className="grid h-1.5 w-full grid-cols-3">
-                    <span className="bg-[#EC1C25]" />
+                    <span className="bg-[#17324D]" />
+                    <span className="bg-[#1B80F3]" />
                     <span className="bg-[#FFCA02]" />
-                    <span className="bg-[#605CA8]" />
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6">
