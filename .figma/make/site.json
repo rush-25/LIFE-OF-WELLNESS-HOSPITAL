@@ -1,7 +1,10 @@
 {
-  "description": "Explore Life of Wellness Hospital’s services, doctors, facilities and patient resources, and find trusted healthcare information and contact options in Seeduwa, Sri Lanka.",
+  "title": "Life of Wellness Hospital | Free Compassionate Healthcare in Seeduwa, Sri Lanka",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "icons": {
+    "icon": "/images/favicon.webp"
   },
   "accessibility": {
     "addBypassLinks": false,

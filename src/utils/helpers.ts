@@ -1,9 +1,21 @@
 import { RoutePath } from '../types/navigation';
 
+function normalizeRoutePath(raw: string): RoutePath {
+  const cleaned = raw.trim().replace(/\/+$/, '');
+  if (!cleaned || cleaned === '/') return '/';
+  return (cleaned.startsWith('/') ? cleaned : `/${cleaned}`) as RoutePath;
+}
+
+export function parseCurrentRoute(): RoutePath {
+  const hash = window.location.hash;
+  if (hash.startsWith('#/')) {
+    return normalizeRoutePath(hash.slice(1));
+  }
+  return normalizeRoutePath(window.location.pathname);
+}
+
 export function parseHashToRoute(): RoutePath {
-  const raw = window.location.hash.replace(/^#/, '');
-  if (!raw || raw === '/') return '/';
-  return raw as RoutePath;
+  return parseCurrentRoute();
 }
 
 export function isRouteActive(currentRoute: RoutePath, targetRoute: RoutePath): boolean {

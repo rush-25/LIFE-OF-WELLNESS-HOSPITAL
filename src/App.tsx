@@ -1,16 +1,12 @@
-import { useEffect } from 'react';
 import PageLoader from './components/common/PageLoader';
 import Layout from './components/layout/Layout';
 import { useNavigation } from './hooks/useNavigation';
+import { useSeo } from './hooks/useSeo';
 import AppRoutes from './routes/AppRoutes';
-import { resolvePageTitle } from './routes/routeConfig';
 
 export default function App() {
   const { route, navigate } = useNavigation();
-
-  useEffect(() => {
-    document.title = resolvePageTitle(route);
-  }, [route]);
+  useSeo(route);
 
   return (
     <>
